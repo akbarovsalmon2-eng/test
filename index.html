@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gulpari Chinese Academy — Test platformasi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+        :root {
+            --ink: #17263b;
+            --muted: #69768a;
+            --red: #d94845;
+            --gold: #eab96a;
+            --line: #e9e6e0;
+            --cream: #fffaf3;
+            --white: #fff;
+            --green: #12866e;
+            --shadow: 0 18px 55px #273b4c13
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f7f8f8;
+            color: var(--ink);
+            font-family: 'DM Sans', 'Noto Sans SC', sans-serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: .5
+        }
+
+        .shell {
+            max-width: 1190px;
+            margin: auto;
+            padding: 0 24px
+        }
+
+        .top {
+            background: #fffdf9d9;
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            border-bottom: 1px solid #eee9e2
+        }
+
+        .topin {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 21px;
+            letter-spacing: -.7px
+        }
+
+        .logo span {
+            color: var(--red)
+        }
+
+        .logo small {
+            display: block;
+            color: #87909a;
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            font-weight: 700
+        }
+
+        .logo-home {
+            border: 0;
+            background: transparent;
+            padding: 0;
+            text-align: left;
+            color: inherit
+        }
+
+        .topright {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .chip,
+        .btn {
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 13px;
+            padding: 11px 16px;
+            color: var(--ink);
+            font-weight: 700
+        }
+
+        .btn {
+            background: var(--red);
+            color: white;
+            border-color: var(--red);
+            box-shadow: 0 8px 22px #d9484529;
+            transition: .2s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(.97)
+        }
+
+        .btn.alt {
+            background: #fff;
+            color: var(--ink);
+            border-color: #e7e7e7;
+            box-shadow: none
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--red);
+            box-shadow: none
+        }
+
+        .btn.sm {
+            padding: 8px 12px;
+            font-size: 12px
+        }
+
+        .lang {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px;
+            background: white
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, #fff9f1 4%, #fff9f1ed 48%, #fff9f1a6 100%), url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1600&q=85') center/cover;
+            min-height: 430px;
+            display: flex;
+            align-items: center
+        }
+
+        .hero:after {
+            content: '中';
+            position: absolute;
+            right: 8%;
+            top: 30px;
+            font-size: 240px;
+            color: #d84d4312;
+            font-weight: 800;
+            pointer-events: none
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 70px 0
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: #fceae4;
+            color: #bb443b;
+            border-radius: 99px;
+            padding: 9px 15px;
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 1.5px
+        }
+
+        .hero h1 {
+            font-size: clamp(37px, 5vw, 66px);
+            line-height: 1.09;
+            letter-spacing: -2.5px;
+            max-width: 720px;
+            margin: 22px 0
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--red)
+        }
+
+        .hero p {
+            max-width: 590px;
+            color: #586475;
+            font-size: 17px;
+            line-height: 1.8
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 26px
+        }
+
+        .section {
+            padding: 55px 0
+        }
+
+        .sectionhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 18px;
+            margin-bottom: 23px
+        }
+
+        .section h2 {
+            font-size: 29px;
+            margin: 0 0 7px;
+            letter-spacing: -.8px
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.65
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ebe9e5;
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            animation: rise .45s both
+        }
+
+        .card h3 {
+            margin: 12px 0 8px
+        }
+
+        .card p {
+            color: var(--muted);
+            line-height: 1.65
+        }
+
+        .levelnum {
+            display: inline-grid;
+            place-items: center;
+            background: #fff0e9;
+            color: #ca4940;
+            border-radius: 15px;
+            font-weight: 800;
+            width: 56px;
+            height: 56px;
+            font-size: 22px
+        }
+
+        .cardfoot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px
+        }
+
+        .tag {
+            color: #b24e3b;
+            background: #fff2e9;
+            padding: 7px 11px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 800
+        }
+
+        .today {
+            background: #fff1e6;
+            border: 1px solid #f4ddc9;
+            border-radius: 25px;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px
+        }
+
+        .today h2 {
+            margin: 7px 0
+        }
+
+        .today .hanzi {
+            font-size: 54px;
+            color: #c44941;
+            white-space: nowrap
+        }
+
+        .panel {
+            max-width: 850px;
+            margin: 38px auto;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: var(--shadow)
+        }
+
+        .panel h2 {
+            margin: 0 0 10px
+        }
+
+        .field {
+            display: block;
+            margin: 16px 0
+        }
+
+        .field span {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dedfe1;
+            border-radius: 12px;
+            background: #fff;
+            outline: none
+        }
+
+        .field textarea {
+            min-height: 90px;
+            resize: vertical
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: #d94845;
+            box-shadow: 0 0 0 3px #d948451c
+        }
+
+        .roles {
+            display: flex;
+            gap: 12px
+        }
+
+        .roles button {
+            flex: 1
+        }
+
+        .roles .selected {
+            border-color: var(--red);
+            background: #fff0ec;
+            color: var(--red)
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            background: #fffaf3;
+            transition: opacity .45s ease, visibility .45s ease
+        }
+
+        .page-loader.is-leaving {
+            opacity: 0;
+            visibility: hidden
+        }
+
+        .loader-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            color: var(--ink);
+            font-weight: 800;
+            letter-spacing: .3px
+        }
+
+        .loader-mark {
+            position: relative;
+            width: 74px;
+            height: 74px;
+            display: grid;
+            place-items: center;
+            border: 4px solid #f1dfd5;
+            border-top-color: var(--red);
+            border-radius: 50%;
+            animation: loader-spin .9s linear infinite
+        }
+
+        .loader-mark span {
+            font-size: 30px;
+            animation: loader-pulse 1.1s ease-in-out infinite
+        }
+
+        @keyframes loader-spin {
+            to { transform: rotate(360deg) }
+        }
+
+        @keyframes loader-pulse {
+            50% { transform: scale(.82) }
+        }
+
+        .progressbar {
+            height: 9px;
+            background: #f0f0f0;
+            border-radius: 99px;
+        }
+
+        .quiz-timer {
+            min-width: 92px;
+            padding: 8px 12px;
+            border: 1px solid #e5bcbc;
+            border-radius: 12px;
+            background: #fff7f5;
+            color: var(--red);
+            font-size: 16px;
+            font-weight: 800;
+            text-align: center;
+            font-variant-numeric: tabular-nums
+        }
+
+        .quiz-timer.warning {
+            color: #fff;
+            background: var(--red);
+            border-color: var(--red);
+            animation: timer-pulse .8s ease-in-out infinite alternate
+        }
+
+        @keyframes timer-pulse {
+            to { transform: scale(1.05) };
+            overflow: hidden;
+            margin: 15px 0 26px
+        }
+
+        .progressbar div {
+            height: 100%;
+            background: linear-gradient(90deg, #e9ac60, #d94845);
+            transition: width .35s
+        }
+
+        .question {
+            font-size: 25px;
+            line-height: 1.55;
+            margin: 17px 0 22px;
+            font-weight: 800
+        }
+
+        .options {
+            display: grid;
+            gap: 11px
+        }
+
+        .option {
+            width: 100%;
+            text-align: left;
+            background: #fff;
+            border: 1px solid #e4e6e8;
+            border-radius: 15px;
+            padding: 17px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: .18s
+        }
+
+        .option:hover {
+            border-color: #d94845;
+            background: #fff9f7
+        }
+
+        .option.active {
+            border-color: #d94845;
+            background: #fff0ec
+        }
+
+        .letter {
+            background: #f2f4f5;
+            min-width: 31px;
+            height: 31px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .option.active .letter {
+            background: var(--red);
+            color: white
+        }
+
+        .between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+            margin: 25px 0
+        }
+
+        .stat {
+            background: #f8f8f6;
+            border-radius: 17px;
+            padding: 20px;
+            text-align: center
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 31px;
+            color: var(--red)
+        }
+
+        .stat span {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .feedback {
+            padding: 20px;
+            background: #f6faf8;
+            border: 1px solid #dcebe5;
+            border-radius: 17px;
+            margin: 20px 0
+        }
+
+        .feedback li {
+            margin: 9px 0
+        }
+
+        .teachergrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        .adminlist {
+            max-height: 420px;
+            overflow: auto
+        }
+
+        .adminitem {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 13px;
+            border-bottom: 1px solid #eee
+        }
+
+        .adminitem small {
+            color: var(--muted)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 13px 10px;
+            border-bottom: 1px solid #eee
+        }
+
+        th {
+            color: var(--muted)
+        }
+
+        .scroll {
+            overflow: auto
+        }
+
+        .footer {
+            background: #182b3b;
+            color: #fff;
+            padding: 28px;
+            text-align: center;
+            margin-top: 40px
+        }
+
+        .footer small {
+            color: #aebdc8
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .pill {
+            background: #f1f4f5;
+            padding: 7px 11px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 800
+        }
+
+        .center {
+            text-align: center
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1c3442;
+            color: white;
+            border-radius: 12px;
+            padding: 13px 18px;
+            z-index: 10;
+            box-shadow: var(--shadow)
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(18px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @media(max-width:760px) {
+            .shell {
+                padding: 0 16px
+            }
+
+            .topin {
+                min-height: 69px
+            }
+
+            .logo {
+                font-size: 17px
+            }
+
+            .topright {
+                gap: 6px
+            }
+
+            .lang {
+                padding: 8px
+            }
+
+            .hero {
+                min-height: 380px
+            }
+
+            .hero-content {
+                padding: 48px 0
+            }
+
+            .hero h1 {
+                letter-spacing: -1px
+            }
+
+            .grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .teachergrid {
+                grid-template-columns: 1fr
+            }
+
+            .today {
+                padding: 23px
+            }
+
+            .today .hanzi {
+                display: none
+            }
+
+            .panel {
+                padding: 20px
+            }
+
+            .stats {
+                gap: 6px
+            }
+
+            .stat {
+                padding: 13px 5px
+            }
+
+            .section {
+                padding: 38px 0
+            }
+        }
+
+        @media(max-width:500px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .sectionhead {
+                align-items: start;
+                flex-direction: column
+            }
+
+            .today {
+                display: block
+            }
+
+            .today .btn {
+                margin-top: 14px
+            }
+
+            .topright .pill {
+                display: none
+            }
+
+            .question {
+                font-size: 21px
+            }
+
+            .option {
+                padding: 13px
+            }
+
+            .hero p {
+                font-size: 15px
+            }
+
+            .hero h1 {
+                font-size: 39px
+            }
+
+            .between {
+                flex-wrap: wrap
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="page-loader" class="page-loader" role="status" aria-label="Yuklanmoqda">
+        <div class="loader-content">
+            <div class="loader-mark"><span>🌸</span></div>
+            <div>Gulpari Chinese Academy</div>
+        </div>
+    </div>
+    <header class="top">
+        <div class="shell topin">
+            <button type="button" class="logo logo-home" onclick="home()" aria-label="Asosiy sahifa">🌸 Gulpari <span>Chinese</span><small>ACADEMY · 中文学习</small></button>
+            <div class="topright"><button type="button" class="btn alt sm" id="home-link" onclick="home()">Bosh sahifa</button><span class="pill" id="who"></span><select id="lang" class="lang"
+                    aria-label="Language">
+                    <option value="uz">🇺🇿 UZ</option>
+                    <option value="en">🇬🇧 EN</option>
+                    <option value="zh">🇨🇳 中文</option>
+                </select><button class="btn alt sm hidden" id="logout" onclick="logout()"
+                    data-i="logout">Chiqish</button></div>
+        </div>
+    </header>
+    <main id="app"></main>
+    <footer class="footer"><b>Gulpari Chinese Academy 🌸</b>
+        <p data-i="foot">Xitoy tilini ishonch bilan o‘rganing</p><small>© 2026 · Made for learning Chinese</small>
+    </footer>
+    <div id="toast" class="toast hidden"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script>
+        'use strict';
+        const I = { uz: { logout: 'Chiqish', foot: 'Xitoy tilini ishonch bilan o‘rganing', eyebrow: 'GULPARI O‘QITUVCHINING XITOY TILI PLATFORMASI', hero: 'Xitoy tilini <em>yangi bosqichda</em> o‘rganing', desc: 'HSK darajangizni aniqlang, har kuni mashq qiling va natijalaringiz asosida nimalarni takrorlash kerakligini bilib oling.', start: 'Boshlash', today: 'Bugungi test', todaydesc: 'Gulpari o‘qituvchi tayyorlagan grammatika, ranglar va so‘z boyligi bo‘yicha 20 ta savol.', doToday: 'Bugungi testni yechish', levels: 'Darajalar bo‘yicha testlar', levelsdesc: 'Har bir darajada 20 tadan savol. O‘zingizga mos HSK bosqichini tanlang.', questions: '20 ta savol', take: 'Testni boshlash', login: 'Platformaga kirish', student: 'O‘quvchi', teacher: 'O‘qituvchi', name: 'Ismingiz', password: 'O‘qituvchi paroli', enter: 'Kirish', nameRequired: 'Ismingizni kiriting', badPass: 'Parol noto‘g‘ri', q: 'Savol', of: '/', back: 'Oldingi', next: 'Keyingi', finish: 'Testni yakunlash', answer: 'Javobni tanlang', results: 'Test natijasi', correct: 'To‘g‘ri', wrong: 'Xato', score: 'Natija', recommend: 'Siz uchun tavsiyalar', review: 'Xatolar tahlili', again: 'Yana test yechish', dashboard: 'O‘qituvchi paneli', newTest: 'Yangi test yaratish', testName: 'Test nomi', level: 'Daraja', questionText: 'Savol matni (xitoycha)', topic: 'Mavzu', options: 'Javob variantlari', correctOption: 'To‘g‘ri javob', addQuestion: 'Savolni qo‘shish', saveTest: 'Testni saqlash', myTests: 'Bugungi testlar boshqaruvi', delete: 'O‘chirish', studentResults: 'O‘quvchilar natijalari', date: 'Sana', user: 'O‘quvchi', test: 'Test', noData: 'Hozircha ma’lumot yo‘q', need20: 'Testni saqlash uchun 20 ta savol kiriting', saved: 'Test saqlandi', deleted: 'Test o‘chirildi', confirm: 'Testni o‘chirishni tasdiqlaysizmi?', draft: 'Kiritilgan savollar', hint: 'Avval 20 ta savol qo‘shing, keyin testni saqlang.', choose: 'Darajani tanlang', placement: 'Darajani aniqlash testi', placementdesc: '20 ta aralash savol orqali taxminiy HSK darajangizni biling.', levelResult: 'Taxminiy daraja', logoutWarn: 'Test davomida chiqilsa javoblar yo‘qoladi.', defaultNote: 'O‘quvchi natijalari faqat ushbu brauzerda saqlanadi.', invalid: 'Barcha maydonlarni to‘ldiring', all: 'Barcha testlar', feedback: 'Tavsiya', missed: 'Xato qilingan savollar', noMiss: 'Ajoyib! Xato javob yo‘q.', difficulty: 'Savol qiyinligi', reset: 'Tozalash' }, en: { logout: 'Log out', foot: 'Learn Chinese with confidence', eyebrow: 'GULPARI TEACHER’S CHINESE LEARNING PLATFORM', hero: 'Learn Chinese at <em>the next level</em>', desc: 'Discover your HSK level, practice daily, and get personalized feedback.', start: 'Get started', today: 'Today’s test', todaydesc: '20 questions on grammar, colors and vocabulary prepared by teacher Gulpari.', doToday: 'Take today’s test', levels: 'Tests by HSK level', levelsdesc: '20 questions per level. Choose your HSK stage.', questions: '20 questions', take: 'Start test', login: 'Sign in', student: 'Student', teacher: 'Teacher', name: 'Your name', password: 'Teacher password', enter: 'Continue', nameRequired: 'Enter your name', badPass: 'Incorrect password', q: 'Question', of: '/', back: 'Previous', next: 'Next', finish: 'Finish test', answer: 'Select an answer', results: 'Test results', correct: 'Correct', wrong: 'Incorrect', score: 'Score', recommend: 'Recommendations', review: 'Mistake review', again: 'Take another test', dashboard: 'Teacher dashboard', newTest: 'Create new test', testName: 'Test title', level: 'Level', questionText: 'Question (Chinese)', topic: 'Topic', options: 'Answer options', correctOption: 'Correct answer', addQuestion: 'Add question', saveTest: 'Save test', myTests: 'Manage today’s tests', delete: 'Delete', studentResults: 'Student results', date: 'Date', user: 'Student', test: 'Test', noData: 'No data yet', need20: 'Add 20 questions before saving', saved: 'Test saved', deleted: 'Test deleted', confirm: 'Delete this test?', draft: 'Questions added', hint: 'Add 20 questions before saving.', choose: 'Choose a level', placement: 'Level placement test', placementdesc: 'Estimate your HSK level with 20 mixed questions.', levelResult: 'Estimated level', logoutWarn: 'Leaving during a test will discard answers.', defaultNote: 'Results are stored only in this browser.', invalid: 'Fill in all fields', all: 'All tests', feedback: 'Advice', missed: 'Incorrect questions', noMiss: 'Excellent! No mistakes.', difficulty: 'Difficulty', reset: 'Clear' }, zh: { logout: '退出', foot: '自信地学习中文', eyebrow: 'GULPARI 老师的中文学习平台', hero: '开启<em>中文学习</em>新阶段', desc: '了解您的 HSK 水平，每天练习，并获得个性化学习建议。', start: '开始学习', today: '今日测试', todaydesc: 'Gulpari 老师准备的20道语法、颜色和词汇题。', doToday: '开始今日测试', levels: 'HSK 分级测试', levelsdesc: '每级20道题。选择适合您的HSK级别。', questions: '20道题', take: '开始测试', login: '登录平台', student: '学生', teacher: '教师', name: '姓名', password: '教师密码', enter: '进入', nameRequired: '请输入姓名', badPass: '密码错误', q: '第', of: '/', back: '上一题', next: '下一题', finish: '提交测试', answer: '请选择答案', results: '测试结果', correct: '正确', wrong: '错误', score: '得分', recommend: '学习建议', review: '错题回顾', again: '再做一次', dashboard: '教师后台', newTest: '创建新测试', testName: '测试名称', level: '级别', questionText: '题目（中文）', topic: '主题', options: '选项', correctOption: '正确答案', addQuestion: '添加题目', saveTest: '保存测试', myTests: '管理今日测试', delete: '删除', studentResults: '学生成绩', date: '日期', user: '学生', test: '测试', noData: '暂无数据', need20: '保存前请添加20道题', saved: '已保存', deleted: '已删除', confirm: '确定删除测试吗？', draft: '已添加题目', hint: '请先添加20道题。', choose: '选择级别', placement: '水平测试', placementdesc: '通过20道混合题评估HSK水平。', levelResult: '预估级别', logoutWarn: '退出将丢失当前答案。', defaultNote: '成绩仅保存在当前浏览器中。', invalid: '请填写全部字段', all: '全部测试', feedback: '建议', missed: '错题', noMiss: '太棒了！没有错题。', difficulty: '难度', reset: '清空' } };
+        const T = (key) => I[lang][key] || I.uz[key] || key; const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const make = (text, choices, correct, topic, level = 1) => ({ text, choices, correct, topic, level });
+        const todayQuestions = [
+            make('Xitoy tilida 的 (de) yuklamasi qanday vazifani bajaradi?', ['Savol hosil qiladi', 'Egalik va aniqlovchi munosabatini bildiradi', 'Inkor ma’nosini bildiradi', 'O‘tgan zamonni bildiradi'], 1, 'Grammatika'), make('“Mening kitobim” jumlasining to‘g‘ri tarjimasini toping.', ['我书', '我的书', '我是书', '我有书'], 1, 'Grammatika'), make('“Chiroyli qiz” xitoy tilida qanday aytiladi?', ['漂亮的女孩', '女孩漂亮', '漂亮女孩吗', '女孩的漂亮'], 0, 'Grammatika'), make('有 (yǒu) grammatikasi qanday ma’noni bildiradi?', ['Yo‘q bo‘lmoq', 'Bor bo‘lmoq, ega bo‘lmoq', 'Bormoq', 'Kelmoq'], 1, 'Grammatika'), make('“Menda ikkita aka bor” jumlasini toping.', ['我是两个哥哥', '我有两个哥哥', '我在两个哥哥', '我两个哥哥有'], 1, 'Grammatika'), make('绿色 (lǜsè) qanday rang?', ['Qizil', 'Yashil', 'Oq', 'Ko‘k'], 1, 'Ranglar'), make('“Oq rang” xitoy tilida qanday aytiladi?', ['黑色', '绿色', '白色', '蓝色'], 2, 'Ranglar'), make('黄色 (huángsè) qanday rang?', ['Sariq', 'Qora', 'Yashil', 'Pushti'], 0, 'Ranglar'), make('“Men qizil rangni yoqtiraman” tarjimasini toping.', ['我喜欢红色', '我有红色', '我是红色', '我在红色'], 0, 'Ranglar'), make('黑色 (hēisè) qaysi rang?', ['Oq', 'Qora', 'Kulrang', 'Jigarrang'], 1, 'Ranglar'), make('学习 (xuéxí) so‘zining ma’nosi nima?', ['Ishlamoq', 'O‘qimoq, o‘rganmoq', 'Yozmoq', 'Gapirmoq'], 1, 'Lug‘at'), make('朋友 (péngyou) so‘zining tarjimasi qaysi?', ['Oila', 'Ustoz', 'Do‘st', 'O‘quvchi'], 2, 'Lug‘at'), make('今天 (jīntiān) so‘zining ma’nosi nima?', ['Kecha', 'Ertaga', 'Bugun', 'Indin'], 2, 'Lug‘at'), make('医生 (yīshēng) kim?', ['O‘qituvchi', 'Shifokor', 'Talaba', 'Haydovchi'], 1, 'Lug‘at'), make('觉得 (juéde) so‘zining ma’nosi nima?', ['O‘ylamoq, deb hisoblamoq', 'Yemoq', 'Ichmoq', 'Uxlamoq'], 0, 'Lug‘at'), make('便宜 (piányi) so‘zining tarjimasi qaysi?', ['Qimmat', 'Arzon', 'Chiroyli', 'Katta'], 1, 'Lug‘at'), make('觉得 bilan to‘g‘ri gapni toping.', ['我觉得很好', '我很好觉得', '觉得我很', '我有觉得'], 0, 'Grammatika'), make('时间 (shíjiān) so‘zining ma’nosi nima?', ['Pul', 'Vaqt', 'Kun', 'Oy'], 1, 'Lug‘at'), make('因为 (yīnwèi) so‘zining tarjimasi qaysi?', ['Shuning uchun', 'Lekin', 'Chunki', 'Agar'], 2, 'Grammatika'), make('“Men xitoy tilini o‘rganishni yaxshi ko‘raman” jumlasini toping.', ['我喜欢学习汉语', '我有学习汉语', '我是学习汉语', '我在喜欢汉语'], 0, 'Grammatika')];
+        // Every HSK level contains 20 distinct multiple-choice exercises.
+        const raw = {
+            1: [['你好', 'Salom', 'Xayr', 'Rahmat', 'Kechirasiz'], ['谢谢', 'Rahmat', 'Salom', 'Yo‘q', 'Iltimos'], ['再见', 'Xayr', 'Bugun', 'Uy', 'O‘qish'], ['我', 'Men', 'Sen', 'U', 'Biz'], ['你', 'Sen', 'Men', 'U', 'Ular'], ['他', 'U (erkak)', 'Men', 'Biz', 'Siz'], ['她', 'U (ayol)', 'Biz', 'Siz', 'Men'], ['水', 'Suv', 'Choy', 'Sut', 'Sharbat'], ['茶', 'Choy', 'Suv', 'Non', 'Meva'], ['书', 'Kitob', 'Daftar', 'Ruchka', 'Stol'], ['学校', 'Maktab', 'Kasalxona', 'Bozor', 'Uy'], ['老师', 'O‘qituvchi', 'Shifokor', 'Haydovchi', 'Talaba'], ['学生', 'O‘quvchi', 'Ustoz', 'Ota', 'Do‘st'], ['妈妈', 'Ona', 'Ota', 'Aka', 'Opa'], ['爸爸', 'Ota', 'Ona', 'Uka', 'Buvi'], ['今天', 'Bugun', 'Ertaga', 'Kecha', 'Hafta'], ['明天', 'Ertaga', 'Bugun', 'Kecha', 'Oy'], ['昨天', 'Kecha', 'Ertaga', 'Bugun', 'Yil'], ['吃', 'Yemoq', 'Ichmoq', 'Ko‘rmoq', 'Kelmoq'], ['喝', 'Ichmoq', 'Yemoq', 'Yozmoq', 'Ketmoq']],
+            2: [['因为', 'Chunki', 'Ammo', 'Agar', 'Bilan'], ['所以', 'Shuning uchun', 'Lekin', 'Balki', 'Yoki'], ['已经', 'Allaqachon', 'Hali', 'Hech', 'Faqat'], ['正在', 'Ayni paytda', 'Kecha', 'Keyin', 'Oldin'], ['觉得', 'Deb o‘ylamoq', 'Sotib olmoq', 'Uxlamoq', 'Uchmoq'], ['便宜', 'Arzon', 'Qimmat', 'Og‘ir', 'Qisqa'], ['贵', 'Qimmat', 'Arzon', 'Yangi', 'Tez'], ['比', 'Taqqoslash', 'Inkor', 'Savol', 'Buyruq'], ['但是', 'Lekin', 'Chunki', 'Shuning uchun', 'Agar'], ['一起', 'Birga', 'Yolg‘iz', 'Oldin', 'Hech'], ['运动', 'Sport bilan shug‘ullanish', 'Uxlamoq', 'Yozmoq', 'O‘qimoq'], ['旅游', 'Sayohat', 'Ovqat', 'Dars', 'Kasallik'], ['希望', 'Umid qilmoq', 'Qo‘rqmoq', 'Ketmoq', 'Ko‘rmoq'], ['开始', 'Boshlamoq', 'Tugatmoq', 'To‘xtamoq', 'Yopmoq'], ['结束', 'Tugatmoq', 'Boshlamoq', 'Ochilmoq', 'Yugurmoq'], ['帮助', 'Yordam bermoq', 'Sotmoq', 'Chizmoq', 'Olmoq'], ['问题', 'Muammo/savol', 'Javob', 'Kitob', 'Uy'], ['回答', 'Javob bermoq', 'So‘ramoq', 'Ketmoq', 'Kulmoq'], ['准备', 'Tayyorlanmoq', 'Unutmoq', 'Yig‘lamoq', 'O‘ynamoq'], ['考试', 'Imtihon', 'Sayohat', 'O‘yin', 'Bayram']],
+            3: [['虽然', 'Garchi', 'Chunki', 'Faqat', 'Yoki'], ['如果', 'Agar', 'Shuning uchun', 'Lekin', 'Hatto'], ['必须', 'Shart/majbur', 'Mumkin', 'Kerak emas', 'Ehtimol'], ['应该', 'Kerak', 'Bo‘ldi', 'Balki', 'Yo‘q'], ['突然', 'To‘satdan', 'Sekin', 'Har kuni', 'Doim'], ['认真', 'Jiddiy/diqqat bilan', 'Dangasa', 'Shoshilib', 'Oson'], ['环境', 'Atrof-muhit', 'Havo', 'Oila', 'Kitob'], ['影响', 'Ta’sir', 'Foyda', 'Narx', 'Dars'], ['解决', 'Hal qilmoq', 'Boshlamoq', 'Sotmoq', 'Yopmoq'], ['选择', 'Tanlamoq', 'Qaytmoq', 'Ichmoq', 'Tashlamoq'], ['习惯', 'Odat', 'Reja', 'Bahs', 'Tajriba'], ['经验', 'Tajriba', 'Xato', 'Vaqt', 'Sabab'], ['提高', 'Oshirmoq', 'Kamaytirmoq', 'Unutmoq', 'To‘xtatmoq'], ['降低', 'Pasaytirmoq', 'Ko‘tarmoq', 'O‘rganmoq', 'Ko‘rmoq'], ['成功', 'Muvaffaqiyat', 'Mag‘lubiyat', 'Sabab', 'Qo‘rquv'], ['失败', 'Muvaffaqiyatsizlik', 'Yutuq', 'Reja', 'Imkon'], ['重要', 'Muhim', 'Oddiy', 'Arzon', 'Yaqin'], ['特别', 'Alohida/maxsus', 'Odatdagi', 'Qisqa', 'Kam'], ['简单', 'Oddiy/oson', 'Murakkab', 'Og‘ir', 'Baland'], ['复杂', 'Murakkab', 'Oson', 'Yangi', 'Arzon']],
+            4: [['无论', 'Nima bo‘lishidan qat’i nazar', 'Chunki', 'Faqat', 'Oldin'], ['不仅', 'Nafaqat', 'Hech qachon', 'Agar', 'Keyin'], ['而且', 'Bundan tashqari', 'Ammo', 'Oldin', 'Garchi'], ['甚至', 'Hatto', 'Balki', 'Faqat', 'Yoki'], ['毕竟', 'Axir/har holda', 'Hozir', 'Birga', 'Boshqa'], ['逐渐', 'Asta-sekin', 'Birdan', 'Darhol', 'Hech'], ['坚持', 'Qat’iyat bilan davom etmoq', 'To‘xtamoq', 'Unutmoq', 'Yopmoq'], ['适应', 'Moslashmoq', 'Qarshilik qilmoq', 'O‘zgartirmoq', 'Olib kelmoq'], ['沟通', 'Muloqot', 'Hisob', 'Safar', 'Xotira'], ['责任', 'Mas’uliyat', 'Imkoniyat', 'Xavf', 'Mukofot'], ['效率', 'Samaradorlik', 'Narx', 'Shakl', 'Xato'], ['资源', 'Resurs', 'Natija', 'Odat', 'Sabab'], ['研究', 'Tadqiqot', 'Ta’til', 'Savdo', 'Musobaqa'], ['分析', 'Tahlil', 'Tarjima', 'Yodlash', 'Uchrashuv'], ['判断', 'Hukm/xulosa chiqarmoq', 'Yugurmoq', 'Rasm chizmoq', 'O‘chirmoq'], ['观察', 'Kuzatmoq', 'Sotmoq', 'Bermoq', 'Yig‘moq'], ['表现', 'Namoyon bo‘lish/ko‘rsatkich', 'Vaqt', 'To‘lov', 'Shahar'], ['改善', 'Yaxshilamoq', 'Buzmoq', 'Unutmoq', 'Qaytmoq'], ['发展', 'Rivojlanish', 'To‘xtash', 'Dam', 'Qarshilik'], ['挑战', 'Qiyinchilik/chaqiriq', 'Javob', 'Yo‘l', 'Sovg‘a']],
+            5: [['显著', 'Sezilarli', 'Tasodifiy', 'Oddiy', 'Vaqtinchalik'], ['趋势', 'Tendensiya', 'Qonun', 'Sabab', 'Maqsad'], ['潜在', 'Yashirin/ehtimoliy', 'Aniq', 'Ochiq', 'Tashqi'], ['预测', 'Bashorat qilish', 'O‘lchash', 'Taqqoslash', 'Yodlash'], ['评估', 'Baholash', 'Yashirish', 'O‘chirish', 'Ko‘chirish'], ['优化', 'Optimallashtirish', 'To‘xtatish', 'Ajratish', 'Yig‘ish'], ['可靠', 'Ishonchli', 'Xavfli', 'Tasodifiy', 'Sekin'], ['异常', 'Anomaliya/g‘ayrioddiy', 'Normal', 'Yangi', 'Tinch'], ['风险', 'Xavf', 'Foyda', 'Yordam', 'Mukofot'], ['概率', 'Ehtimollik', 'Sabab', 'Natija', 'Hisob'], ['机制', 'Mexanizm', 'Natija', 'So‘z', 'Qoidabuzarlik'], ['策略', 'Strategiya', 'Tajriba', 'Imtihon', 'Muloqot'], ['数据', 'Ma’lumotlar', 'Dars', 'Rasm', 'Asbob'], ['模型', 'Model', 'Maqola', 'Tajriba', 'Hisobot'], ['算法', 'Algoritm', 'Rasm', 'Matn', 'Jadval'], ['精确', 'Aniq', 'Taxminiy', 'Xato', 'Oddiy'], ['复杂性', 'Murakkablik', 'Soddalik', 'Tezlik', 'Uzunlik'], ['相关性', 'O‘zaro bog‘liqlik', 'Farq', 'Tenglik', 'Tartib'], ['稳定性', 'Barqarorlik', 'O‘zgarish', 'Tafovut', 'Yuklama'], ['维护', 'Texnik xizmat', 'Savdo', 'Tadbir', 'Ta’lim']],
+            6: [['不可避免', 'Muqarrar', 'Tasodifiy', 'Ixtiyoriy', 'Shubhali'], ['不言而喻', 'O‘z-o‘zidan ayon', 'Mutlaqo noma’lum', 'Shartli', 'Bahsli'], ['因地制宜', 'Sharoitga mos ish tutish', 'Bir xil yo‘l tutish', 'Kechiktirish', 'Bekor qilish'], ['循序渐进', 'Bosqichma-bosqich rivojlanish', 'Birdan tugatish', 'Orqaga qaytish', 'To‘xtatish'], ['举一反三', 'Bir misoldan umumiy xulosa chiqarish', 'Bir narsani takrorlash', 'Qiyoslamaslik', 'Unutish'], ['权衡', 'Taroziga solib baholash', 'Bekor qilish', 'Qabul qilish', 'Yozish'], ['推断', 'Xulosa chiqarish', 'Inkor etish', 'Taqqoslash', 'Yodlash'], ['论证', 'Dalillab asoslash', 'Yashirish', 'Kechiktirish', 'Ko‘chirish'], ['假设', 'Faraz', 'Dalil', 'Natija', 'Hisobot'], ['验证', 'Tekshirib tasdiqlash', 'Taxmin qilish', 'Tashlab ketish', 'Kuzatmaslik'], ['局限性', 'Cheklov', 'Afzallik', 'Ruxsat', 'Natija'], ['可行性', 'Amalga oshirish mumkinligi', 'Xavfsizlik', 'Tezlik', 'Barqarorlik'], ['前瞻性', 'Istiqbolga yo‘naltirilganlik', 'O‘tmishga qaytish', 'Oddiylik', 'Cheklanganlik'], ['一致性', 'Izchillik/muvofiqlik', 'Ziddiyat', 'Tafovut', 'Noaniqlik'], ['严谨', 'Puxta/qat’iy ilmiy', 'Taxminiy', 'Shoshma-shoshar', 'Oson'], ['抽象', 'Mavhum', 'Aniq', 'Oddiy', 'Shaxsiy'], ['客观', 'Obyektiv', 'Subyektiv', 'Tasodifiy', 'Vaqtinchalik'], ['主观', 'Subyektiv', 'Obyektiv', 'Barqaror', 'Ilmiy'], ['突破', 'Yutuq/katta olg‘a siljish', 'To‘xtash', 'Pasayish', 'Takror'], ['综合', 'Kompleks/umumlashtirilgan', 'Alohida', 'Qisman', 'Tasodifiy']]
+        };
+        const levels = {}; Object.entries(raw).forEach(([lv, rows]) => { levels[lv] = rows.map(([word, right, ...wrong], i) => { const choices = [right, ...wrong]; const shift = (i * 3 + Number(lv)) % 4; const arranged = choices.map((_, j) => choices[(j + 4 - shift) % 4]); return make(`“${word}” so‘zining eng to‘g‘ri ma’nosini tanlang.`, arranged, arranged.indexOf(right), Number(lv) <= 2 ? 'Lug‘at' : Number(lv) <= 4 ? 'Lug‘at va tushunish' : 'Ilmiy va murakkab lug‘at', Number(lv)) }) });
+        const KEY = 'gulpari_academy_v1'; let db; try { db = JSON.parse(localStorage.getItem(KEY)) || { tests: [], results: [], hideDefault: false } } catch { db = { tests: [], results: [], hideDefault: false } }; db.tests = Array.isArray(db.tests) ? db.tests : []; db.results = Array.isArray(db.results) ? db.results : []; const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { notify('Saqlash uchun brauzer xotirasi mavjud emas') } };
+        let lang = 'uz', session = null, view = 'home', activeTest = null, index = 0, answers = [], draft = [], role = 'student', selectedLevel = 1;
+        const TODAY_TEST_MS = 15 * 60 * 1000;
+        const TODAY_TIMER_KEY = 'gulpari_today_timer_v1';
+        const TODAY_STATE_KEY = 'gulpari_today_state_v1';
+        let todayTimerInterval = null;
+        let todayTimerEnd = 0;
+        let timedOut = false;
+        function setRole(nextRole) {
+            role = nextRole === 'teacher' ? 'teacher' : 'student';
+            renderLogin();
+        }
+        const app = document.getElementById('app'); const button = (label, fn, cl = '') => `<button class="btn ${cl}" onclick="${fn}">${label}</button>`; function notify(s) { const e = document.getElementById('toast'); e.textContent = s; e.classList.remove('hidden'); clearTimeout(notify.timer); notify.timer = setTimeout(() => e.classList.add('hidden'), 2700) };
+        function titleFor(test) { return test.kind === 'today' ? T('today') : test.kind === 'placement' ? T('placement') : test.kind === 'level' ? `HSK ${test.level}` : test.title }
+        function builtin() { return [...(db.hideDefault ? [] : [{ id: 'today-default', kind: 'today', title: T('today'), questions: todayQuestions }]), ...Array.from({ length: 6 }, (_, i) => ({ id: `level-${i + 1}`, kind: 'level', level: i + 1, title: `HSK ${i + 1}`, questions: levels[i + 1] })), { id: 'placement', kind: 'placement', title: T('placement'), questions: Array.from({ length: 20 }, (_, i) => ({ ...levels[Math.min(6, 1 + Math.floor(i * 6 / 20))][i % 20] })) }] }
+        function allTests() { return [...builtin(), ...db.tests] }; function getTest(id) { return allTests().find(t => t.id === id) }; function refreshTop() { document.getElementById('who').textContent = session ? `${session.role === 'teacher' ? '👩‍🏫' : '🎓'} ${session.name}` : ''; document.getElementById('logout').classList.toggle('hidden', !session); document.getElementById('home-link').classList.toggle('hidden', view === 'home'); document.getElementById('home-link').textContent = lang === 'en' ? 'Home' : lang === 'zh' ? '首页' : 'Bosh sahifa'; document.querySelector('[data-i="logout"]').textContent = T('logout'); document.querySelector('[data-i="foot"]').textContent = T('foot') };
+        function home() { view = 'home'; refreshTop(); app.innerHTML = `<section class="hero"><div class="shell hero-content"><span class="eyebrow">${T('eyebrow')}</span><h1>${T('hero')}</h1><p>${T('desc')}</p><div class="hero-actions">${button(T('start'), 'openLogin()')}${button(T('placement'), 'startTest(\'placement\')', 'alt')}</div></div></section><div class="shell"><section class="section"><div class="today"><div><span class="tag">每日练习 · DAILY PRACTICE</span><h2>${T('today')}</h2><p class="sub">${T('todaydesc')}</p>${db.hideDefault ? '' : button(T('doToday'), "startTest('today-default')")}</div><div class="hanzi">学 · 习</div></div></section><section class="section"><div class="sectionhead"><div><h2>${T('levels')}</h2><p class="sub">${T('levelsdesc')}</p></div><span class="tag">HSK 1 — HSK 6</span></div><div class="grid">${Array.from({ length: 6 }, (_, i) => `<article class="card"><span class="levelnum">${i + 1}</span><h3>HSK ${i + 1}</h3><p>${T('questions')} · ${i < 2 ? '基础中文' : i < 4 ? '中级中文' : '高级中文'}</p><div class="cardfoot"><span class="tag">LEVEL ${i + 1}</span>${button(T('take'), `startTest('level-${i + 1}')`, 'sm')}</div></article>`).join('')}</div></section><section class="section"><div class="sectionhead"><div><h2>${T('all')}</h2><p class="sub">${T('placementdesc')}</p></div></div><div class="grid">${db.tests.map(t => `<article class="card"><span class="tag">${esc(t.level)}</span><h3>${esc(t.title)}</h3><p>${t.questions.length} ${T('questions')}</p>${button(T('take'), `startTest('${t.id}')`, 'sm')}</article>`).join('') || `<p class="muted">${T('noData')}</p>`}</div></section></div>` }
+        function openLogin() { view = 'login'; refreshTop(); renderLogin() }; function renderLogin() { app.innerHTML = `<div class="shell"><div class="panel"><span class="eyebrow">GULPARI CHINESE ACADEMY</span><h2 style="margin-top:16px">${T('login')}</h2><p class="sub">${T('choose')}</p><div class="roles" style="margin:22px 0"><button class="chip ${role === 'student' ? 'selected' : ''}" onclick="role='student';renderLogin()">🎓 ${T('student')}</button><button class="chip ${role === 'teacher' ? 'selected' : ''}" onclick="role='teacher';renderLogin()">👩‍🏫 ${T('teacher')}</button></div><form onsubmit="loginUser(event)"><label class="field"><span>${T('name')}</span><input id="loginname" required maxlength="60" autocomplete="name" placeholder="Ismingiz"></label>${role === 'teacher' ? `<label class="field"><span>${T('password')}</span><input id="loginpass" type="password" required autocomplete="off"></label>` : ''}<button class="btn" type="submit">${T('enter')}</button></form></div></div>` }
+        function loginUser(e) { e.preventDefault(); const name = document.getElementById('loginname').value.trim(); if (!name) return notify(T('nameRequired')); if (role === 'teacher' && document.getElementById('loginpass').value !== 'pariteacher') return notify(T('badPass')); session = { name, role }; if (role === 'teacher') teacher(); else home() }; function logout() { if (view === 'quiz' && !confirm(T('logoutWarn'))) return; session = null; activeTest = null; home() };
+        function startTest(id) {
+            if (!session) { window.pendingTest = id; openLogin(); return }
+            if (session.role === 'teacher') { notify(T('student')); return }
+            const t = getTest(id);
+            if (!t) return home();
+            activeTest = t;
+            if (t.kind === 'today') {
+                const now = Date.now();
+                const savedEnd = Number(sessionStorage.getItem(TODAY_TIMER_KEY));
+                todayTimerEnd = savedEnd > now ? savedEnd : now + TODAY_TEST_MS;
+                sessionStorage.setItem(TODAY_TIMER_KEY, String(todayTimerEnd));
+                let savedState = null;
+                try { savedState = JSON.parse(sessionStorage.getItem(TODAY_STATE_KEY)); } catch { savedState = null }
+                if (savedState?.testId === t.id && Array.isArray(savedState.answers) && savedState.answers.length === t.questions.length) {
+                    answers = savedState.answers;
+                    index = Math.min(savedState.index || 0, t.questions.length - 1);
+                } else {
+                    index = 0;
+                    answers = Array(t.questions.length).fill(null);
+                }
+            } else {
+                index = 0;
+                answers = Array(t.questions.length).fill(null);
+                clearTodayTimer();
+            }
+            quiz();
+            if (t.kind === 'today') startTodayTimer();
+        }
+        function saveTodayState() {
+            if (activeTest?.kind === 'today') sessionStorage.setItem(TODAY_STATE_KEY, JSON.stringify({ testId: activeTest.id, index, answers }));
+        }
+        function clearTodayTimer() {
+            if (todayTimerInterval) clearInterval(todayTimerInterval);
+            todayTimerInterval = null;
+            todayTimerEnd = 0;
+        }
+        function startTodayTimer() {
+            if (todayTimerInterval) clearInterval(todayTimerInterval);
+            const end = todayTimerEnd;
+            const tick = () => {
+                const remaining = Math.max(0, end - Date.now());
+                const timer = document.getElementById('todayTimer');
+                if (timer) {
+                    const minutes = Math.floor(remaining / 60000);
+                    const seconds = Math.floor((remaining % 60000) / 1000);
+                    timer.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                    timer.classList.toggle('warning', remaining <= 60000);
+                }
+                if (remaining <= 0) {
+                    clearTodayTimer();
+                    timedOut = true;
+                    finish();
+                }
+            };
+            tick();
+            todayTimerInterval = setInterval(tick, 1000);
+        }
+        function quiz() { view = 'quiz'; refreshTop(); const q = activeTest.questions[index]; const timer = activeTest.kind === 'today' ? `<div id="todayTimer" class="quiz-timer">15:00</div>` : ''; app.innerHTML = `<div class="shell"><div class="panel"><div class="between"><span class="tag">${esc(titleFor(activeTest))}</span><div class="between" style="gap:10px"><span class="pill">${T('q')} ${index + 1} ${T('of')} ${activeTest.questions.length}</span>${timer}</div></div><div class="progressbar"><div style="width:${((index + 1) / activeTest.questions.length) * 100}%"></div></div><p class="muted">${esc(q.topic)} · HSK ${q.level || activeTest.level || 1}</p><div class="question">${esc(q.text)}</div><div class="options">${q.choices.map((c, i) => `<button class="option ${answers[index] === i ? 'active' : ''}" onclick="pick(${i})"><span class="letter">${'ABCD'[i]}</span><span>${esc(c)}</span></button>`).join('')}</div><div class="between" style="margin-top:25px">${button(T('back'), 'prev()', 'alt')}${button(index === activeTest.questions.length - 1 ? T('finish') : T('next'), 'next()')}</div></div></div>`; if (activeTest.kind === 'today') tickTodayTimer(); }
+        function tickTodayTimer() { if (todayTimerEnd) startTodayTimer(); }
+        function pick(i) { answers[index] = i; saveTodayState(); quiz() }; function prev() { if (index > 0) { index--; saveTodayState(); quiz() } } function next() { if (answers[index] === null) return notify(T('answer')); if (index < activeTest.questions.length - 1) { index++; saveTodayState(); quiz() } else { const missing = answers.findIndex(a => a === null); if (missing !== -1) { index = missing; quiz(); notify(T('answer')); return } finish() } }
+        function finish() { const qs = activeTest.questions; const correct = qs.reduce((s, q, i) => s + (answers[i] === q.correct), 0); clearTodayTimer(); sessionStorage.removeItem(TODAY_TIMER_KEY); sessionStorage.removeItem(TODAY_STATE_KEY); const result = { id: 'r' + Date.now(), name: session.name, testId: activeTest.id, testName: titleFor(activeTest), date: new Date().toISOString(), correct, total: qs.length, wrong: qs.length - correct, level: activeTest.kind === 'placement' ? Math.max(1, Math.min(6, Math.ceil(correct / 4))) : activeTest.level || null, timedOut, misses: qs.map((q, i) => answers[i] !== q.correct ? { text: q.text, chosen: answers[i] === null ? 'Javob berilmagan' : q.choices[answers[i]], right: q.choices[q.correct], topic: q.topic } : null).filter(Boolean) }; timedOut = false; db.results.unshift(result); persist(); showResult(result) }
+        function showResult(r) { view = 'result'; refreshTop(); const byTopic = {}; r.misses.forEach(m => byTopic[m.topic] = (byTopic[m.topic] || 0) + 1); const topics = Object.entries(byTopic).sort((a, b) => b[1] - a[1]); app.innerHTML = `<div class="shell"><div class="panel"><div class="center"><span class="eyebrow">${T('results')}</span><h2 style="margin-top:14px">${esc(r.name)} 🌸</h2><p class="sub">${esc(r.testName)}</p></div>${r.timedOut ? '<div class="feedback"><strong>Vaqt tugadi — test avtomatik yakunlandi.</strong></div>' : ''}<div class="stats"><div class="stat"><strong>${r.correct}</strong><span>${T('correct')}</span></div><div class="stat"><strong>${r.wrong}</strong><span>${T('wrong')}</span></div><div class="stat"><strong>${Math.round(r.correct / r.total * 100)}%</strong><span>${T('score')}</span></div></div>${r.testId === 'placement' ? `<div class="feedback"><strong>${T('levelResult')}: HSK ${r.level}</strong><p class="sub">Bu dastlabki taxmin, rasmiy HSK sertifikati o‘rnini bosmaydi.</p></div>` : ''}<div class="feedback"><h3>${T('recommend')}</h3>${topics.length ? `<p>${T('feedback')}: ${topics.map(([topic, count]) => `${esc(topic)} (${count})`).join(', ')}</p><ul>${topics.map(([topic]) => `<li><b>${esc(topic)}</b> — ${topic === 'Grammatika' ? '的, 有, 因为 va gap tuzilishini qayta mashq qiling.' : topic === 'Ranglar' ? 'Rang nomlarini xitoycha yozib va aytib mashq qiling.' : topic === 'Lug‘at' ? 'Yangi so‘zlarni kartochkalar yordamida takrorlang.' : 'Ushbu mavzudagi so‘zlarni misollar bilan takrorlang.'}</li>`).join('')}</ul>` : `<p>${T('noMiss')}</p>`}</div><h3>${T('review')}</h3>${r.misses.length ? r.misses.map((m, i) => `<div class="adminitem" style="display:block"><b>${i + 1}. ${esc(m.text)}</b><p class="muted">✗ ${esc(m.chosen)}<br>✓ ${esc(m.right)}</p></div>`).join('') : `<p class="muted">${T('noMiss')}</p>`}<div style="margin-top:23px">${button(T('again'), 'home()')}</div></div></div>` }
+        function teacher() { if (!session || session.role !== 'teacher') return openLogin(); view = 'teacher'; refreshTop(); app.innerHTML = `<div class="shell section"><div class="sectionhead"><div><span class="eyebrow">GULPARI · TEACHER</span><h2 style="margin-top:12px">${T('dashboard')}</h2><p class="sub">${T('defaultNote')}</p></div></div><div class="teachergrid"><div class="card"><h3>${T('newTest')}</h3><label class="field"><span>${T('testName')}</span><input id="testtitle" maxlength="90" placeholder="Masalan: Bugungi grammatika"></label><label class="field"><span>${T('level')}</span><select id="testlevel"><option>HSK 1</option><option>HSK 2</option><option>HSK 3</option><option>HSK 4</option><option>HSK 5</option><option>HSK 6</option><option>Aralash</option></select></label><label class="field"><span>${T('questionText')}</span><textarea id="qtext" placeholder="例如：你叫什么名字？"></textarea></label><label class="field"><span>${T('topic')}</span><input id="qtopic" placeholder="Grammatika / Lug‘at"></label>${[0, 1, 2, 3].map(i => `<label class="field"><span>${'ABCD'[i]}</span><input id="opt${i}" placeholder="${'ABCD'[i]}"></label>`).join('')}<label class="field"><span>${T('correctOption')}</span><select id="correctopt">${[0, 1, 2, 3].map(i => `<option value="${i}">${'ABCD'[i]}</option>`).join('')}</select></label><div class="between">${button(T('addQuestion'), 'addQuestion()', 'alt')}<span class="pill">${T('draft')}: <b id="draftcount">${draft.length}/20</b></span></div><div class="adminlist" id="draftlist">${draft.map((q, i) => `<div class="adminitem"><small>${i + 1}. ${esc(q.text)}</small>${button('×', `removeDraft(${i})`, 'ghost sm')}</div>`).join('')}</div><p class="muted">${T('hint')}</p>${button(T('saveTest'), 'saveTest()')}</div><div><div class="card"><h3>${T('myTests')}</h3><div class="adminlist">${[...(!db.hideDefault ? [getTest('today-default')] : []), ...db.tests].map(t => `<div class="adminitem"><div><b>${esc(titleFor(t))}</b><br><small>${t.questions.length} ${T('questions')}</small></div>${button(T('delete'), `deleteTest('${t.id}')`, 'ghost sm')}</div>`).join('')}</div></div><div class="card" style="margin-top:20px"><div class="between"><h3>${T('studentResults')}</h3>${button('CSV ↓', 'exportCSV()', 'alt sm')}</div><div class="scroll"><table><thead><tr><th>${T('date')}</th><th>${T('user')}</th><th>${T('test')}</th><th>${T('score')}</th></tr></thead><tbody>${db.results.map(r => `<tr><td>${esc(new Date(r.date).toLocaleDateString())}</td><td>${esc(r.name)}</td><td>${esc(r.testName)}</td><td><b>${r.correct}/${r.total}</b></td></tr>`).join('') || `<tr><td colspan="4">${T('noData')}</td></tr>`}</tbody></table></div></div></div></div></div>` }
+        function addQuestion() { if (draft.length >= 20) return notify(T('need20')); const text = document.getElementById('qtext').value.trim(), topic = document.getElementById('qtopic').value.trim(), choices = [0, 1, 2, 3].map(i => document.getElementById('opt' + i).value.trim()), correct = Number(document.getElementById('correctopt').value); if (!text || !topic || choices.some(x => !x)) return notify(T('invalid')); draft.push(make(text, choices, correct, topic, Number((document.getElementById('testlevel').value.match(/\d/) || [1])[0]))); document.getElementById('qtext').value = '';[0, 1, 2, 3].forEach(i => document.getElementById('opt' + i).value = ''); document.getElementById('draftcount').textContent = draft.length + '/20'; document.getElementById('draftlist').innerHTML = draft.map((q, i) => `<div class="adminitem"><small>${i + 1}. ${esc(q.text)}</small>${button('×', `removeDraft(${i})`, 'ghost sm')}</div>`).join('') }
+        function removeDraft(i) { draft.splice(i, 1); document.getElementById('draftcount').textContent = draft.length + '/20'; document.getElementById('draftlist').innerHTML = draft.map((q, j) => `<div class="adminitem"><small>${j + 1}. ${esc(q.text)}</small>${button('×', `removeDraft(${j})`, 'ghost sm')}</div>`).join('') }
+        function saveTest() { const title = document.getElementById('testtitle').value.trim(), level = document.getElementById('testlevel').value; if (!title) return notify(T('invalid')); if (draft.length !== 20) return notify(T('need20')); db.tests.push({ id: 'custom-' + Date.now(), kind: 'custom', title, level, questions: draft.map(q => ({ ...q })) }); draft = []; persist(); teacher(); notify(T('saved')) }; function deleteTest(id) { if (!confirm(T('confirm'))) return; if (id === 'today-default') db.hideDefault = true; else db.tests = db.tests.filter(t => t.id !== id); persist(); teacher(); notify(T('deleted')) }
+        function exportCSV() { const rows = [['Date', 'Student', 'Test', 'Correct', 'Total', 'Wrong'], ...db.results.map(r => [r.date, r.name, r.testName, r.correct, r.total, r.wrong])]; const csv = '\uFEFF' + rows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n'); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'gulpari-results.csv'; a.click(); URL.revokeObjectURL(url) }
+        document.getElementById('lang').addEventListener('change', e => { lang = e.target.value; document.documentElement.lang = lang; refreshTop(); if (view === 'quiz') quiz(); else if (view === 'result') showResult(db.results[0]); else if (view === 'teacher') teacher(); else if (view === 'login') renderLogin(); else home() });
+        // After student registration, launch the test the learner originally selected.
+        const originalLogin = loginUser; loginUser = function (e) { originalLogin(e); if (session && session.role === 'student' && window.pendingTest) { const id = window.pendingTest; window.pendingTest = null; startTest(id) } };
+
+        // ===== SUPABASE CLOUD STORAGE =====
+        // Paste your project's PUBLIC URL and PUBLISHABLE/ANON key here.
+        const SUPABASE_URL = 'https://ijdlejnentewldvnhcae.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_Dfdu_itdlFPEdA6hySAn1A_202Nrjcx';
+        const cloudConfigured = SUPABASE_URL.startsWith('https://') && !SUPABASE_ANON_KEY.startsWith('PASTE_');
+        const cloud = cloudConfigured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+        let cloudReady = false;
+        const cloudError = e => { console.error(e); notify('Server xatosi: ' + (e?.message || 'Internetni tekshiring')); };
+        async function fetchCloud() {
+            if (!cloud) return;
+            const [t, r, c] = await Promise.all([
+                cloud.from('tests').select('id,title,level,questions').order('created_at', { ascending: false }),
+                session?.role === 'teacher' ? cloud.from('results').select('*').order('created_at', { ascending: false }).limit(1000) : Promise.resolve({ data: [], error: null }),
+                cloud.from('settings').select('hide_default').eq('id', 1).single()
+            ]);
+            if (t.error) throw t.error; if (r.error) throw r.error; if (c.error) throw c.error;
+            db.tests = (t.data || []).map(x => ({ ...x, kind: 'custom' }));
+            db.hideDefault = !!c.data.hide_default;
+            db.results = (r.data || []).map(x => ({ id: x.id, name: x.student_name, testId: x.test_id, testName: x.test_name, date: x.created_at, correct: x.correct, total: x.total, wrong: x.wrong, level: x.level, misses: x.misses || [] }));
+            cloudReady = true;
+        }
+        function cloudNeeded() { if (!cloud) { notify('Avval Supabase URL va public key ni sozlang (README_SETUP.txt)'); return false } return true }
+        // No silent local-only storage: cloud setup is required for multi-device use.
+        renderLogin = function () {
+            app.innerHTML = `<div class="shell"><div class="panel"><span class="eyebrow">GULPARI CHINESE ACADEMY</span><h2 style="margin-top:16px">${T('login')}</h2><div class="roles" style="margin:22px 0"><button type="button" class="chip ${role === 'student' ? 'selected' : ''}" onclick="setRole('student')">🎓 ${T('student')}</button><button type="button" class="chip ${role === 'teacher' ? 'selected' : ''}" onclick="setRole('teacher')">👩‍🏫 ${T('teacher')}</button></div><form onsubmit="loginUser(event)">${role === 'teacher' ? `<label class="field"><span>Email</span><input id="loginemail" type="email" required autocomplete="username"></label><label class="field"><span>${T('password')}</span><input id="loginpass" type="password" required autocomplete="current-password"></label>` : `<label class="field"><span>${T('name')}</span><input id="loginname" required maxlength="60" autocomplete="name"></label>`}<button class="btn" type="submit">${T('enter')}</button></form>${!cloud ? '<p class="muted" style="margin-top:20px">Onlayn baza hali sozlanmagan. README_SETUP.txt faylini oching.</p>' : ''}</div></div>`;
+        };
+        loginUser = async function (e) {
+            e.preventDefault(); if (!cloudNeeded()) return;
+            try {
+                if (role === 'teacher') {
+                    const email = document.getElementById('loginemail').value.trim(), password = document.getElementById('loginpass').value;
+                    const { data, error } = await cloud.auth.signInWithPassword({ email, password }); if (error) throw error;
+                    const check = await cloud.from('teachers').select('user_id').eq('user_id', data.user.id).maybeSingle();
+                    if (check.error || !check.data) { await cloud.auth.signOut(); throw new Error('Bu hisob o‘qituvchi sifatida ruxsat etilmagan') }
+                    session = { role: 'teacher', name: 'Gulpari', uid: data.user.id }; await fetchCloud(); teacher();
+                } else {
+                    const name = document.getElementById('loginname').value.trim(); if (!name) return notify(T('nameRequired'));
+                    let { data: { user } } = await cloud.auth.getUser();
+                    if (!user || !user.is_anonymous) { await cloud.auth.signOut(); const res = await cloud.auth.signInAnonymously(); if (res.error) throw res.error; user = res.data.user }
+                    session = { role: 'student', name, uid: user.id }; await fetchCloud(); home();
+                    if (window.pendingTest) { const id = window.pendingTest; window.pendingTest = null; startTest(id) }
+                }
+            } catch (e) { cloudError(e) }
+        };
+        logout = async function () {
+            if (view === 'quiz' && !confirm(T('logoutWarn'))) return;
+            if (cloud) await cloud.auth.signOut(); session = null; activeTest = null; db.results = []; home();
+        };
+        finish = async function () {
+            if (!cloudNeeded() || !session?.uid) return;
+            const qs = activeTest.questions, correct = qs.reduce((s, q, i) => s + (answers[i] === q.correct), 0);
+            clearTodayTimer();
+            sessionStorage.removeItem(TODAY_TIMER_KEY);
+            sessionStorage.removeItem(TODAY_STATE_KEY);
+            const result = { name: session.name, testId: activeTest.id, testName: titleFor(activeTest), date: new Date().toISOString(), correct, total: qs.length, wrong: qs.length - correct, level: activeTest.kind === 'placement' ? Math.max(1, Math.min(6, Math.ceil(correct / 4))) : String(activeTest.level || ''), timedOut, misses: qs.map((q, i) => answers[i] !== q.correct ? { text: q.text, chosen: answers[i] === null ? 'Javob berilmagan' : q.choices[answers[i]], right: q.choices[q.correct], topic: q.topic } : null).filter(Boolean) };
+            timedOut = false;
+            const { error } = await cloud.from('results').insert({ student_id: session.uid, student_name: result.name, test_id: result.testId, test_name: result.testName, correct: result.correct, total: result.total, wrong: result.wrong, level: result.level, misses: result.misses });
+            if (error) return cloudError(error);
+            showResult(result);
+        };
+        saveTest = async function () {
+            if (!cloudNeeded() || session?.role !== 'teacher') return;
+            const title = document.getElementById('testtitle').value.trim(), level = document.getElementById('testlevel').value;
+            if (!title) return notify(T('invalid')); if (draft.length !== 20) return notify(T('need20'));
+            const { error } = await cloud.from('tests').insert({ id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8), title, level, questions: draft.map(q => ({ ...q })) });
+            if (error) return cloudError(error); draft = []; await fetchCloud(); teacher(); notify(T('saved'));
+        };
+        deleteTest = async function (id) {
+            if (!cloudNeeded() || session?.role !== 'teacher' || !confirm(T('confirm'))) return;
+            const response = id === 'today-default' ? await cloud.from('settings').update({ hide_default: true }).eq('id', 1) : await cloud.from('tests').delete().eq('id', id);
+            if (response.error) return cloudError(response.error);
+            await fetchCloud(); teacher(); notify(T('deleted'));
+        };
+        // Teachers can refresh cross-device results without reloading the whole site.
+        const baseTeacher = teacher;
+        teacher = function () {
+            baseTeacher(); if (session?.role === 'teacher') {
+                const el = app.querySelector('.sectionhead'); if (el) el.insertAdjacentHTML('beforeend', '<button class="btn alt sm" onclick="refreshTeacher()">↻ Natijalarni yangilash</button>');
+                const note = app.querySelector('.sectionhead .sub'); if (note) note.textContent = 'Natijalar Supabase onlayn bazasida saqlanadi.';
+            }
+        };
+        async function refreshTeacher() { try { await fetchCloud(); teacher(); notify('Ma’lumotlar yangilandi') } catch (e) { cloudError(e) } }
+        const oldHome = home;
+        home = function () { oldHome(); if (!cloud) { const hero = app.querySelector('.hero-actions'); if (hero) hero.insertAdjacentHTML('afterend', '<p style="margin-top:16px;color:#b12b29">Onlayn baza ulanmagan. README_SETUP.txt ko‘rsatmalarini bajaring.</p>') } };
+        const pageLoader = document.getElementById('page-loader');
+        let pageLoaderHidden = false;
+        function hidePageLoader() {
+            if (pageLoaderHidden || !pageLoader) return;
+            pageLoaderHidden = true;
+            pageLoader.classList.add('is-leaving');
+            setTimeout(() => pageLoader.remove(), 500);
+        }
+        window.addEventListener('load', () => setTimeout(hidePageLoader, 700));
+        setTimeout(hidePageLoader, 4000);
+        (async function initialize() {
+            if (cloud) { try { const { data: { user } } = await cloud.auth.getUser(); if (user) { const t = await cloud.from('teachers').select('user_id').eq('user_id', user.id).maybeSingle(); if (t.data) session = { role: 'teacher', name: 'Gulpari', uid: user.id }; await fetchCloud(); } } catch (e) { console.error(e) } }
+            if (session?.role === 'teacher') teacher(); else home();
+        })();
+
+    </script>
+</body>
+
+</html>
