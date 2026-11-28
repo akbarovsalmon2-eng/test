@@ -186,3 +186,5 @@ ESLATMA:
 - Built-in HSK savollari brauzer kodida, o'qituvchi qo'shgan testlar Supabase bazasida saqlanadi.
 - O'quvchi javoblari brauzerda baholanadi; bu oddiy ta'lim platformasi uchun, yuqori xavfsizlikli imtihon uchun server-side baholash kerak.
 - Student anonymous identity o'sha qurilmada saqlanadi; natijalar esa bazada qoladi.
+- O'quvchining test oldidan tanlagan kayfiyati natija bilan saqlanadi va o'qituvchi panelida ko'rinadi. Mavjud Supabase bazasida SQL Editor'da bir marta quyidagini bajaring: `ALTER TABLE public.results ADD COLUMN IF NOT EXISTS mood text CHECK (mood IN ('excellent', 'good', 'bad'));`
+- Agar xatolikda `Could not find the 'mood' column of 'results' in the schema cache` bo‘lsa, SQL Editor'da quyidagini ishga tushiring: `NOTIFY pgrst, 'reload schema';` Keyin 30-60 soniya kutib, saytdagi sahifani yangilang. Supabase ma'lumotlar bazasining jadvalida ustun yo‘q bo‘lsa, avval yuqoridagi `ALTER TABLE` buyrug‘ini bajaring.

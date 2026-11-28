@@ -22,6 +22,11 @@ create table if not exists public.results (
  misses jsonb not null default '[]'::jsonb,
  created_at timestamptz not null default now()
 );
+alter table public.results
+ add column if not exists mood text check (mood in ('excellent', 'good', 'bad'));
+
+-- Refresh PostgREST's schema cache after changing the results table.
+notify pgrst, 'reload schema';
 create table if not exists public.settings (
  id integer primary key check(id=1),
  hide_default boolean not null default false

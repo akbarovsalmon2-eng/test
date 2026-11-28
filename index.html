@@ -20,6 +20,16 @@
             --shadow: 0 18px 55px #273b4c13
         }
 
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --ink: #e9edf4;
+            --muted: #aab4c3;
+            --line: #354253;
+            --cream: #1c2734;
+            --white: #202c3a;
+            --shadow: 0 18px 55px #00000030
+        }
+
         * {
             box-sizing: border-box
         }
@@ -29,6 +39,10 @@
             background: #f7f8f8;
             color: var(--ink);
             font-family: 'DM Sans', 'Noto Sans SC', sans-serif
+        }
+
+        :root[data-theme="dark"] body {
+            background: #141d28
         }
 
         button,
@@ -102,6 +116,36 @@
             gap: 10px
         }
 
+        .theme-toggle {
+            width: 48px;
+            height: 28px;
+            padding: 3px;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            background: #e9edf0;
+            display: inline-flex;
+            align-items: center;
+            flex: 0 0 auto;
+            transition: background .2s
+        }
+
+        .theme-toggle span {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 4px #17263b38;
+            transition: transform .2s
+        }
+
+        .theme-toggle[aria-checked="true"] {
+            background: var(--red)
+        }
+
+        .theme-toggle[aria-checked="true"] span {
+            transform: translateX(20px)
+        }
+
         .chip,
         .btn {
             border: 1px solid var(--line);
@@ -117,7 +161,13 @@
             color: white;
             border-color: var(--red);
             box-shadow: 0 8px 22px #d9484529;
-            transition: .2s
+            transition: .2s;
+            animation: button-border-glow 2.8s ease-in-out infinite
+        }
+
+        .chip,
+        .theme-toggle {
+            animation: button-border-glow 2.8s ease-in-out infinite
         }
 
         .btn:hover {
@@ -173,7 +223,7 @@
         .hero-content {
             position: relative;
             z-index: 1;
-            padding: 70px 0
+            padding: 70px 24px
         }
 
         .eyebrow {
@@ -250,7 +300,33 @@
             border-radius: 22px;
             padding: 24px;
             box-shadow: var(--shadow);
-            animation: rise .45s both
+            animation: rise .55s both;
+            transition: transform .22s ease, box-shadow .22s ease
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 48px #273b4c20
+        }
+
+        .grid .card:nth-child(2) {
+            animation-delay: .08s
+        }
+
+        .grid .card:nth-child(3) {
+            animation-delay: .16s
+        }
+
+        .grid .card:nth-child(4) {
+            animation-delay: .24s
+        }
+
+        .grid .card:nth-child(5) {
+            animation-delay: .32s
+        }
+
+        .grid .card:nth-child(6) {
+            animation-delay: .4s
         }
 
         .card h3 {
@@ -326,6 +402,126 @@
             margin: 0 0 10px
         }
 
+        .mood-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: #101923a8;
+            backdrop-filter: blur(5px)
+        }
+
+        .mood-dialog {
+            position: relative;
+            width: min(100%, 470px);
+            min-width: 0;
+            justify-self: center;
+            padding: 32px;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            background: #fff;
+            color: var(--ink);
+            box-shadow: 0 24px 80px #10192345;
+            animation: rise .25s ease-out both
+        }
+
+        .mood-dialog h2 {
+            margin: 0 32px 8px 0;
+            font-size: 25px
+        }
+
+        .mood-dialog p {
+            margin: 0 0 22px;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+        .mood-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--muted);
+            font-size: 22px;
+            line-height: 1
+        }
+
+        .mood-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px
+        }
+
+        .mood-option {
+            position: relative;
+            min-height: 112px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: #fff;
+            color: var(--ink);
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color .2s, background .2s, transform .2s
+        }
+
+        .mood-option:hover {
+            transform: translateY(-2px);
+            border-color: var(--red);
+            background: #fff8f5
+        }
+
+        .mood-option:has(input:checked) {
+            border-color: var(--red);
+            background: #fff0ec;
+            box-shadow: 0 0 0 3px #d948451c
+        }
+
+        .mood-option input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0
+        }
+
+        .mood-option input:focus-visible + .mood-face {
+            outline: 3px solid #d9484566;
+            outline-offset: 3px;
+            border-radius: 50%
+        }
+
+        .mood-face {
+            font-size: 30px;
+            line-height: 1
+        }
+
+        :root[data-theme="dark"] .mood-dialog,
+        :root[data-theme="dark"] .mood-option {
+            background: #202c3a;
+            color: var(--ink);
+            border-color: #354253
+        }
+
+        :root[data-theme="dark"] .mood-option:hover,
+        :root[data-theme="dark"] .mood-option:has(input:checked) {
+            background: #392b31;
+            border-color: var(--red)
+        }
+
+        body.modal-open {
+            overflow: hidden
+        }
+
         .field {
             display: block;
             margin: 16px 0
@@ -389,6 +585,10 @@
             transition: opacity .45s ease, visibility .45s ease
         }
 
+        :root[data-theme="dark"] .page-loader {
+            background: #141d28
+        }
+
         .page-loader.is-leaving {
             opacity: 0;
             visibility: hidden
@@ -405,28 +605,45 @@
         }
 
         .loader-mark {
-            position: relative;
-            width: 74px;
-            height: 74px;
-            display: grid;
-            place-items: center;
-            border: 4px solid #f1dfd5;
-            border-top-color: var(--red);
-            border-radius: 50%;
-            animation: loader-spin .9s linear infinite
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: var(--red)
         }
 
         .loader-mark span {
-            font-size: 30px;
-            animation: loader-pulse 1.1s ease-in-out infinite
+            display: block;
+            width: 6px;
+            height: 18px;
+            border-radius: 99px;
+            background: currentColor;
+            animation: spectrum-wave .85s ease-in-out infinite alternate
         }
 
-        @keyframes loader-spin {
-            to { transform: rotate(360deg) }
+        .loader-mark span:nth-child(2),
+        .loader-mark span:nth-child(6) {
+            animation-delay: .12s;
+            height: 30px
         }
 
-        @keyframes loader-pulse {
-            50% { transform: scale(.82) }
+        .loader-mark span:nth-child(3),
+        .loader-mark span:nth-child(5) {
+            animation-delay: .24s;
+            height: 42px
+        }
+
+        .loader-mark span:nth-child(4) {
+            animation-delay: .36s;
+            height: 52px
+        }
+
+        @keyframes spectrum-wave {
+            to {
+                transform: scaleY(.35);
+                opacity: .55
+            }
         }
 
         .progressbar {
@@ -652,6 +869,92 @@
             box-shadow: var(--shadow)
         }
 
+        :root[data-theme="dark"] .top {
+            background: #1b2633eF;
+            border-bottom-color: #354253
+        }
+
+        :root[data-theme="dark"] .chip,
+        :root[data-theme="dark"] .lang,
+        :root[data-theme="dark"] .btn.alt,
+        :root[data-theme="dark"] .card,
+        :root[data-theme="dark"] .panel,
+        :root[data-theme="dark"] .option {
+            background: #202c3a;
+            color: var(--ink);
+            border-color: #354253
+        }
+
+        :root[data-theme="dark"] .hero {
+            background-image: linear-gradient(90deg, #172330f5 4%, #172330e8 55%, #172330b8 100%), url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1600&q=85')
+        }
+
+        :root[data-theme="dark"] .hero p {
+            color: #c1cad5
+        }
+
+        :root[data-theme="dark"] .eyebrow,
+        :root[data-theme="dark"] .tag,
+        :root[data-theme="dark"] .levelnum,
+        :root[data-theme="dark"] .roles .selected {
+            background: #392b31;
+            color: #ff9a8b
+        }
+
+        :root[data-theme="dark"] .today {
+            background: #292832;
+            border-color: #51404a
+        }
+
+        :root[data-theme="dark"] .field input,
+        :root[data-theme="dark"] .field select,
+        :root[data-theme="dark"] .field textarea {
+            background: #17212d;
+            color: var(--ink);
+            border-color: #455265
+        }
+
+        :root[data-theme="dark"] .progressbar,
+        :root[data-theme="dark"] .letter,
+        :root[data-theme="dark"] .stat,
+        :root[data-theme="dark"] .pill {
+            background: #2a3644;
+            color: var(--ink)
+        }
+
+        :root[data-theme="dark"] .quiz-timer {
+            background: #30272c;
+            border-color: #67434a
+        }
+
+        :root[data-theme="dark"] .option:hover,
+        :root[data-theme="dark"] .option.active {
+            background: #392b31;
+            border-color: var(--red)
+        }
+
+        :root[data-theme="dark"] .feedback {
+            background: #1d302d;
+            border-color: #34594f
+        }
+
+        :root[data-theme="dark"] .adminitem,
+        :root[data-theme="dark"] th,
+        :root[data-theme="dark"] td {
+            border-color: #354253
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important
+            }
+        }
+
         @keyframes rise {
             from {
                 opacity: 0;
@@ -661,6 +964,19 @@
             to {
                 opacity: 1;
                 transform: translateY(0)
+            }
+        }
+
+        @keyframes button-border-glow {
+            0%,
+            100% {
+                border-color: var(--red);
+                box-shadow: 0 0 0 0 #d9484520, 0 0 7px #d9484530
+            }
+
+            50% {
+                border-color: #ff9a76;
+                box-shadow: 0 0 0 2px #d9484540, 0 0 17px #d9484570
             }
         }
 
@@ -690,7 +1006,7 @@
             }
 
             .hero-content {
-                padding: 48px 0
+                padding: 48px 22px
             }
 
             .hero h1 {
@@ -717,6 +1033,23 @@
                 padding: 20px
             }
 
+            .mood-dialog {
+                padding: 26px 18px
+            }
+
+            .mood-options {
+                grid-template-columns: 1fr;
+                gap: 8px
+            }
+
+            .mood-option {
+                min-height: 68px;
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 0 16px;
+                font-size: 14px
+            }
+
             .stats {
                 gap: 6px
             }
@@ -731,6 +1064,38 @@
         }
 
         @media(max-width:500px) {
+            .topin {
+                gap: 4px
+            }
+
+            .logo {
+                font-size: 14px;
+                white-space: nowrap
+            }
+
+            .logo small {
+                display: none
+            }
+
+            .topright {
+                gap: 4px
+            }
+
+            .lang {
+                width: 56px;
+                min-width: 0;
+                padding: 7px;
+                font-size: 12px
+            }
+
+            .theme-toggle {
+                width: 40px
+            }
+
+            .theme-toggle[aria-checked="true"] span {
+                transform: translateX(12px)
+            }
+
             .grid {
                 grid-template-columns: 1fr
             }
@@ -778,26 +1143,34 @@
 <body>
     <div id="page-loader" class="page-loader" role="status" aria-label="Yuklanmoqda">
         <div class="loader-content">
-            <div class="loader-mark"><span>🌸</span></div>
+            <div class="loader-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div>Gulpari Chinese Academy</div>
         </div>
     </div>
     <header class="top">
         <div class="shell topin">
-            <button type="button" class="logo logo-home" onclick="home()" aria-label="Asosiy sahifa">🌸 Gulpari <span>Chinese</span><small>ACADEMY · 中文学习</small></button>
+            <button type="button" class="logo logo-home" onclick="home()" aria-label="Asosiy sahifa">Gulpari <span>Chinese</span><small>ACADEMY · 中文学习</small></button>
             <div class="topright"><button type="button" class="btn alt sm" id="home-link" onclick="home()">Bosh sahifa</button><span class="pill" id="who"></span><select id="lang" class="lang"
                     aria-label="Language">
                     <option value="uz">🇺🇿 UZ</option>
                     <option value="en">🇬🇧 EN</option>
                     <option value="zh">🇨🇳 中文</option>
-                </select><button class="btn alt sm hidden" id="logout" onclick="logout()"
+                </select><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="false" aria-label="Tungi rejimni yoqish" title="Tungi rejimni yoqish"><span></span></button><button class="btn alt sm hidden" id="logout" onclick="logout()"
                     data-i="logout">Chiqish</button></div>
         </div>
     </header>
     <main id="app"></main>
-    <footer class="footer"><b>Gulpari Chinese Academy 🌸</b>
+    <footer class="footer"><b>Gulpari Chinese Academy</b>
         <p data-i="foot">Xitoy tilini ishonch bilan o‘rganing</p><small>© 2026 · Made for learning Chinese</small>
     </footer>
+    <div id="mood-modal" class="mood-backdrop hidden">
+        <section class="mood-dialog" role="dialog" aria-modal="true" aria-labelledby="mood-title" aria-describedby="mood-description">
+            <button type="button" class="mood-close" aria-label="Bekor qilish" onclick="cancelMoodSelection()">×</button>
+            <h2 id="mood-title">Kayfiyatingiz qanday?</h2>
+            <p id="mood-description">Testni boshlashdan oldin kayfiyatingizni tanlang.</p>
+            <div id="mood-options" class="mood-options"></div>
+        </section>
+    </div>
     <div id="toast" class="toast hidden"></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script>
@@ -818,7 +1191,7 @@
         };
         const levels = {}; Object.entries(raw).forEach(([lv, rows]) => { levels[lv] = rows.map(([word, right, ...wrong], i) => { const choices = [right, ...wrong]; const shift = (i * 3 + Number(lv)) % 4; const arranged = choices.map((_, j) => choices[(j + 4 - shift) % 4]); return make(`“${word}” so‘zining eng to‘g‘ri ma’nosini tanlang.`, arranged, arranged.indexOf(right), Number(lv) <= 2 ? 'Lug‘at' : Number(lv) <= 4 ? 'Lug‘at va tushunish' : 'Ilmiy va murakkab lug‘at', Number(lv)) }) });
         const KEY = 'gulpari_academy_v1'; let db; try { db = JSON.parse(localStorage.getItem(KEY)) || { tests: [], results: [], hideDefault: false } } catch { db = { tests: [], results: [], hideDefault: false } }; db.tests = Array.isArray(db.tests) ? db.tests : []; db.results = Array.isArray(db.results) ? db.results : []; const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { notify('Saqlash uchun brauzer xotirasi mavjud emas') } };
-        let lang = 'uz', session = null, view = 'home', activeTest = null, index = 0, answers = [], draft = [], role = 'student', selectedLevel = 1;
+        let lang = 'uz', session = null, view = 'home', activeTest = null, activeMood = null, index = 0, answers = [], draft = [], role = 'student', selectedLevel = 1;
         const TODAY_TEST_MS = 15 * 60 * 1000;
         const TODAY_TIMER_KEY = 'gulpari_today_timer_v1';
         const TODAY_STATE_KEY = 'gulpari_today_state_v1';
@@ -830,17 +1203,95 @@
             renderLogin();
         }
         const app = document.getElementById('app'); const button = (label, fn, cl = '') => `<button class="btn ${cl}" onclick="${fn}">${label}</button>`; function notify(s) { const e = document.getElementById('toast'); e.textContent = s; e.classList.remove('hidden'); clearTimeout(notify.timer); notify.timer = setTimeout(() => e.classList.add('hidden'), 2700) };
+        const moodModal = document.getElementById('mood-modal');
+        const moodOptions = document.getElementById('mood-options');
+        let pendingMoodTestId = null;
+        let moodReturnFocus = null;
+        const moodCopy = {
+            uz: { title: 'Kayfiyatingiz qanday?', description: 'Testni boshlashdan oldin kayfiyatingizni tanlang.', cancel: 'Bekor qilish', options: [['excellent', 'A’lo', '😄'], ['good', 'Yaxshi', '🙂'], ['bad', 'Yomon', '😟']] },
+            en: { title: 'How are you feeling?', description: 'Choose how you feel before starting the test.', cancel: 'Cancel', options: [['excellent', 'Great', '😄'], ['good', 'Good', '🙂'], ['bad', 'Not good', '😟']] },
+            zh: { title: '你现在感觉怎么样？', description: '开始测试前，请选择你的心情。', cancel: '取消', options: [['excellent', '很好', '😄'], ['good', '还不错', '🙂'], ['bad', '不太好', '😟']] }
+        };
+        const moodHeaders = { uz: 'Kayfiyat', en: 'Mood', zh: '心情' };
+        function moodLabel(value) {
+            return moodCopy[lang]?.options.find(([key]) => key === value)?.[1] || '—';
+        }
+        function openMoodSelection(testId) {
+            pendingMoodTestId = testId;
+            moodReturnFocus = document.activeElement;
+            const copy = moodCopy[lang] || moodCopy.uz;
+            document.getElementById('mood-title').textContent = copy.title;
+            document.getElementById('mood-description').textContent = copy.description;
+            const cancelButton = moodModal.querySelector('.mood-close');
+            cancelButton.setAttribute('aria-label', copy.cancel);
+            cancelButton.title = copy.cancel;
+            moodOptions.innerHTML = copy.options.map(([value, label, face]) => `<label class="mood-option"><input type="radio" name="student-mood" value="${value}" onchange="chooseMood(this.value)"><span class="mood-face" aria-hidden="true">${face}</span><span>${label}</span></label>`).join('');
+            moodModal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+            moodOptions.querySelector('input').focus();
+        }
+        function cancelMoodSelection() {
+            pendingMoodTestId = null;
+            moodModal.classList.add('hidden');
+            document.body.classList.remove('modal-open');
+            if (moodReturnFocus?.isConnected) moodReturnFocus.focus();
+            moodReturnFocus = null;
+        }
+        function chooseMood(mood) {
+            if (!pendingMoodTestId || !['excellent', 'good', 'bad'].includes(mood)) return;
+            const testId = pendingMoodTestId;
+            cancelMoodSelection();
+            startTest(testId, mood);
+        }
+        document.addEventListener('keydown', event => {
+            if (moodModal.classList.contains('hidden')) return;
+            if (event.key === 'Escape') {
+                cancelMoodSelection();
+                return;
+            }
+            if (event.key === 'Tab') {
+                const focusable = [...moodModal.querySelectorAll('button, input[type="radio"]')];
+                const first = focusable[0], last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+        const themeToggle = document.getElementById('theme-toggle');
+        let darkMode = false;
+        try { darkMode = localStorage.getItem('gulpari_theme') === 'dark' } catch (error) { console.error('Theme preference could not be loaded.', error) }
+        function setTheme(isDark) {
+            darkMode = isDark;
+            document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+            themeToggle.setAttribute('aria-checked', String(darkMode));
+            const labels = {
+                uz: darkMode ? 'Yorug‘ rejimni yoqish' : 'Tungi rejimni yoqish',
+                en: darkMode ? 'Switch to light mode' : 'Switch to dark mode',
+                zh: darkMode ? '切换到浅色模式' : '切换到深色模式'
+            };
+            themeToggle.setAttribute('aria-label', labels[lang]);
+            themeToggle.title = labels[lang];
+            try { localStorage.setItem('gulpari_theme', darkMode ? 'dark' : 'light') } catch (error) { console.error('Theme preference could not be saved.', error) }
+        }
+        setTheme(darkMode);
+        themeToggle.addEventListener('click', () => setTheme(!darkMode));
         function titleFor(test) { return test.kind === 'today' ? T('today') : test.kind === 'placement' ? T('placement') : test.kind === 'level' ? `HSK ${test.level}` : test.title }
         function builtin() { return [...(db.hideDefault ? [] : [{ id: 'today-default', kind: 'today', title: T('today'), questions: todayQuestions }]), ...Array.from({ length: 6 }, (_, i) => ({ id: `level-${i + 1}`, kind: 'level', level: i + 1, title: `HSK ${i + 1}`, questions: levels[i + 1] })), { id: 'placement', kind: 'placement', title: T('placement'), questions: Array.from({ length: 20 }, (_, i) => ({ ...levels[Math.min(6, 1 + Math.floor(i * 6 / 20))][i % 20] })) }] }
         function allTests() { return [...builtin(), ...db.tests] }; function getTest(id) { return allTests().find(t => t.id === id) }; function refreshTop() { document.getElementById('who').textContent = session ? `${session.role === 'teacher' ? '👩‍🏫' : '🎓'} ${session.name}` : ''; document.getElementById('logout').classList.toggle('hidden', !session); document.getElementById('home-link').classList.toggle('hidden', view === 'home'); document.getElementById('home-link').textContent = lang === 'en' ? 'Home' : lang === 'zh' ? '首页' : 'Bosh sahifa'; document.querySelector('[data-i="logout"]').textContent = T('logout'); document.querySelector('[data-i="foot"]').textContent = T('foot') };
         function home() { view = 'home'; refreshTop(); app.innerHTML = `<section class="hero"><div class="shell hero-content"><span class="eyebrow">${T('eyebrow')}</span><h1>${T('hero')}</h1><p>${T('desc')}</p><div class="hero-actions">${button(T('start'), 'openLogin()')}${button(T('placement'), 'startTest(\'placement\')', 'alt')}</div></div></section><div class="shell"><section class="section"><div class="today"><div><span class="tag">每日练习 · DAILY PRACTICE</span><h2>${T('today')}</h2><p class="sub">${T('todaydesc')}</p>${db.hideDefault ? '' : button(T('doToday'), "startTest('today-default')")}</div><div class="hanzi">学 · 习</div></div></section><section class="section"><div class="sectionhead"><div><h2>${T('levels')}</h2><p class="sub">${T('levelsdesc')}</p></div><span class="tag">HSK 1 — HSK 6</span></div><div class="grid">${Array.from({ length: 6 }, (_, i) => `<article class="card"><span class="levelnum">${i + 1}</span><h3>HSK ${i + 1}</h3><p>${T('questions')} · ${i < 2 ? '基础中文' : i < 4 ? '中级中文' : '高级中文'}</p><div class="cardfoot"><span class="tag">LEVEL ${i + 1}</span>${button(T('take'), `startTest('level-${i + 1}')`, 'sm')}</div></article>`).join('')}</div></section><section class="section"><div class="sectionhead"><div><h2>${T('all')}</h2><p class="sub">${T('placementdesc')}</p></div></div><div class="grid">${db.tests.map(t => `<article class="card"><span class="tag">${esc(t.level)}</span><h3>${esc(t.title)}</h3><p>${t.questions.length} ${T('questions')}</p>${button(T('take'), `startTest('${t.id}')`, 'sm')}</article>`).join('') || `<p class="muted">${T('noData')}</p>`}</div></section></div>` }
         function openLogin() { view = 'login'; refreshTop(); renderLogin() }; function renderLogin() { app.innerHTML = `<div class="shell"><div class="panel"><span class="eyebrow">GULPARI CHINESE ACADEMY</span><h2 style="margin-top:16px">${T('login')}</h2><p class="sub">${T('choose')}</p><div class="roles" style="margin:22px 0"><button class="chip ${role === 'student' ? 'selected' : ''}" onclick="role='student';renderLogin()">🎓 ${T('student')}</button><button class="chip ${role === 'teacher' ? 'selected' : ''}" onclick="role='teacher';renderLogin()">👩‍🏫 ${T('teacher')}</button></div><form onsubmit="loginUser(event)"><label class="field"><span>${T('name')}</span><input id="loginname" required maxlength="60" autocomplete="name" placeholder="Ismingiz"></label>${role === 'teacher' ? `<label class="field"><span>${T('password')}</span><input id="loginpass" type="password" required autocomplete="off"></label>` : ''}<button class="btn" type="submit">${T('enter')}</button></form></div></div>` }
         function loginUser(e) { e.preventDefault(); const name = document.getElementById('loginname').value.trim(); if (!name) return notify(T('nameRequired')); if (role === 'teacher' && document.getElementById('loginpass').value !== 'pariteacher') return notify(T('badPass')); session = { name, role }; if (role === 'teacher') teacher(); else home() }; function logout() { if (view === 'quiz' && !confirm(T('logoutWarn'))) return; session = null; activeTest = null; home() };
-        function startTest(id) {
+        function startTest(id, mood = null) {
             if (!session) { window.pendingTest = id; openLogin(); return }
             if (session.role === 'teacher') { notify(T('student')); return }
             const t = getTest(id);
             if (!t) return home();
+            if (!['excellent', 'good', 'bad'].includes(mood)) return openMoodSelection(id);
+            activeMood = mood;
             activeTest = t;
             if (t.kind === 'today') {
                 const now = Date.now();
@@ -896,14 +1347,25 @@
         function quiz() { view = 'quiz'; refreshTop(); const q = activeTest.questions[index]; const timer = activeTest.kind === 'today' ? `<div id="todayTimer" class="quiz-timer">15:00</div>` : ''; app.innerHTML = `<div class="shell"><div class="panel"><div class="between"><span class="tag">${esc(titleFor(activeTest))}</span><div class="between" style="gap:10px"><span class="pill">${T('q')} ${index + 1} ${T('of')} ${activeTest.questions.length}</span>${timer}</div></div><div class="progressbar"><div style="width:${((index + 1) / activeTest.questions.length) * 100}%"></div></div><p class="muted">${esc(q.topic)} · HSK ${q.level || activeTest.level || 1}</p><div class="question">${esc(q.text)}</div><div class="options">${q.choices.map((c, i) => `<button class="option ${answers[index] === i ? 'active' : ''}" onclick="pick(${i})"><span class="letter">${'ABCD'[i]}</span><span>${esc(c)}</span></button>`).join('')}</div><div class="between" style="margin-top:25px">${button(T('back'), 'prev()', 'alt')}${button(index === activeTest.questions.length - 1 ? T('finish') : T('next'), 'next()')}</div></div></div>`; if (activeTest.kind === 'today') tickTodayTimer(); }
         function tickTodayTimer() { if (todayTimerEnd) startTodayTimer(); }
         function pick(i) { answers[index] = i; saveTodayState(); quiz() }; function prev() { if (index > 0) { index--; saveTodayState(); quiz() } } function next() { if (answers[index] === null) return notify(T('answer')); if (index < activeTest.questions.length - 1) { index++; saveTodayState(); quiz() } else { const missing = answers.findIndex(a => a === null); if (missing !== -1) { index = missing; quiz(); notify(T('answer')); return } finish() } }
-        function finish() { const qs = activeTest.questions; const correct = qs.reduce((s, q, i) => s + (answers[i] === q.correct), 0); clearTodayTimer(); sessionStorage.removeItem(TODAY_TIMER_KEY); sessionStorage.removeItem(TODAY_STATE_KEY); const result = { id: 'r' + Date.now(), name: session.name, testId: activeTest.id, testName: titleFor(activeTest), date: new Date().toISOString(), correct, total: qs.length, wrong: qs.length - correct, level: activeTest.kind === 'placement' ? Math.max(1, Math.min(6, Math.ceil(correct / 4))) : activeTest.level || null, timedOut, misses: qs.map((q, i) => answers[i] !== q.correct ? { text: q.text, chosen: answers[i] === null ? 'Javob berilmagan' : q.choices[answers[i]], right: q.choices[q.correct], topic: q.topic } : null).filter(Boolean) }; timedOut = false; db.results.unshift(result); persist(); showResult(result) }
+        function finish() {
+            const qs = activeTest.questions;
+            const correct = qs.reduce((s, q, i) => s + (answers[i] === q.correct), 0);
+            clearTodayTimer();
+            sessionStorage.removeItem(TODAY_TIMER_KEY);
+            sessionStorage.removeItem(TODAY_STATE_KEY);
+            const result = { id: 'r' + Date.now(), name: session.name, testId: activeTest.id, testName: titleFor(activeTest), date: new Date().toISOString(), correct, total: qs.length, wrong: qs.length - correct, level: activeTest.kind === 'placement' ? Math.max(1, Math.min(6, Math.ceil(correct / 4))) : activeTest.level || null, mood: activeMood, timedOut, misses: qs.map((q, i) => answers[i] !== q.correct ? { text: q.text, chosen: answers[i] === null ? 'Javob berilmagan' : q.choices[answers[i]], right: q.choices[q.correct], topic: q.topic } : null).filter(Boolean) };
+            timedOut = false;
+            db.results.unshift(result);
+            persist();
+            showResult(result);
+        }
         function showResult(r) { view = 'result'; refreshTop(); const byTopic = {}; r.misses.forEach(m => byTopic[m.topic] = (byTopic[m.topic] || 0) + 1); const topics = Object.entries(byTopic).sort((a, b) => b[1] - a[1]); app.innerHTML = `<div class="shell"><div class="panel"><div class="center"><span class="eyebrow">${T('results')}</span><h2 style="margin-top:14px">${esc(r.name)} 🌸</h2><p class="sub">${esc(r.testName)}</p></div>${r.timedOut ? '<div class="feedback"><strong>Vaqt tugadi — test avtomatik yakunlandi.</strong></div>' : ''}<div class="stats"><div class="stat"><strong>${r.correct}</strong><span>${T('correct')}</span></div><div class="stat"><strong>${r.wrong}</strong><span>${T('wrong')}</span></div><div class="stat"><strong>${Math.round(r.correct / r.total * 100)}%</strong><span>${T('score')}</span></div></div>${r.testId === 'placement' ? `<div class="feedback"><strong>${T('levelResult')}: HSK ${r.level}</strong><p class="sub">Bu dastlabki taxmin, rasmiy HSK sertifikati o‘rnini bosmaydi.</p></div>` : ''}<div class="feedback"><h3>${T('recommend')}</h3>${topics.length ? `<p>${T('feedback')}: ${topics.map(([topic, count]) => `${esc(topic)} (${count})`).join(', ')}</p><ul>${topics.map(([topic]) => `<li><b>${esc(topic)}</b> — ${topic === 'Grammatika' ? '的, 有, 因为 va gap tuzilishini qayta mashq qiling.' : topic === 'Ranglar' ? 'Rang nomlarini xitoycha yozib va aytib mashq qiling.' : topic === 'Lug‘at' ? 'Yangi so‘zlarni kartochkalar yordamida takrorlang.' : 'Ushbu mavzudagi so‘zlarni misollar bilan takrorlang.'}</li>`).join('')}</ul>` : `<p>${T('noMiss')}</p>`}</div><h3>${T('review')}</h3>${r.misses.length ? r.misses.map((m, i) => `<div class="adminitem" style="display:block"><b>${i + 1}. ${esc(m.text)}</b><p class="muted">✗ ${esc(m.chosen)}<br>✓ ${esc(m.right)}</p></div>`).join('') : `<p class="muted">${T('noMiss')}</p>`}<div style="margin-top:23px">${button(T('again'), 'home()')}</div></div></div>` }
         function teacher() { if (!session || session.role !== 'teacher') return openLogin(); view = 'teacher'; refreshTop(); app.innerHTML = `<div class="shell section"><div class="sectionhead"><div><span class="eyebrow">GULPARI · TEACHER</span><h2 style="margin-top:12px">${T('dashboard')}</h2><p class="sub">${T('defaultNote')}</p></div></div><div class="teachergrid"><div class="card"><h3>${T('newTest')}</h3><label class="field"><span>${T('testName')}</span><input id="testtitle" maxlength="90" placeholder="Masalan: Bugungi grammatika"></label><label class="field"><span>${T('level')}</span><select id="testlevel"><option>HSK 1</option><option>HSK 2</option><option>HSK 3</option><option>HSK 4</option><option>HSK 5</option><option>HSK 6</option><option>Aralash</option></select></label><label class="field"><span>${T('questionText')}</span><textarea id="qtext" placeholder="例如：你叫什么名字？"></textarea></label><label class="field"><span>${T('topic')}</span><input id="qtopic" placeholder="Grammatika / Lug‘at"></label>${[0, 1, 2, 3].map(i => `<label class="field"><span>${'ABCD'[i]}</span><input id="opt${i}" placeholder="${'ABCD'[i]}"></label>`).join('')}<label class="field"><span>${T('correctOption')}</span><select id="correctopt">${[0, 1, 2, 3].map(i => `<option value="${i}">${'ABCD'[i]}</option>`).join('')}</select></label><div class="between">${button(T('addQuestion'), 'addQuestion()', 'alt')}<span class="pill">${T('draft')}: <b id="draftcount">${draft.length}/20</b></span></div><div class="adminlist" id="draftlist">${draft.map((q, i) => `<div class="adminitem"><small>${i + 1}. ${esc(q.text)}</small>${button('×', `removeDraft(${i})`, 'ghost sm')}</div>`).join('')}</div><p class="muted">${T('hint')}</p>${button(T('saveTest'), 'saveTest()')}</div><div><div class="card"><h3>${T('myTests')}</h3><div class="adminlist">${[...(!db.hideDefault ? [getTest('today-default')] : []), ...db.tests].map(t => `<div class="adminitem"><div><b>${esc(titleFor(t))}</b><br><small>${t.questions.length} ${T('questions')}</small></div>${button(T('delete'), `deleteTest('${t.id}')`, 'ghost sm')}</div>`).join('')}</div></div><div class="card" style="margin-top:20px"><div class="between"><h3>${T('studentResults')}</h3>${button('CSV ↓', 'exportCSV()', 'alt sm')}</div><div class="scroll"><table><thead><tr><th>${T('date')}</th><th>${T('user')}</th><th>${T('test')}</th><th>${T('score')}</th></tr></thead><tbody>${db.results.map(r => `<tr><td>${esc(new Date(r.date).toLocaleDateString())}</td><td>${esc(r.name)}</td><td>${esc(r.testName)}</td><td><b>${r.correct}/${r.total}</b></td></tr>`).join('') || `<tr><td colspan="4">${T('noData')}</td></tr>`}</tbody></table></div></div></div></div></div>` }
         function addQuestion() { if (draft.length >= 20) return notify(T('need20')); const text = document.getElementById('qtext').value.trim(), topic = document.getElementById('qtopic').value.trim(), choices = [0, 1, 2, 3].map(i => document.getElementById('opt' + i).value.trim()), correct = Number(document.getElementById('correctopt').value); if (!text || !topic || choices.some(x => !x)) return notify(T('invalid')); draft.push(make(text, choices, correct, topic, Number((document.getElementById('testlevel').value.match(/\d/) || [1])[0]))); document.getElementById('qtext').value = '';[0, 1, 2, 3].forEach(i => document.getElementById('opt' + i).value = ''); document.getElementById('draftcount').textContent = draft.length + '/20'; document.getElementById('draftlist').innerHTML = draft.map((q, i) => `<div class="adminitem"><small>${i + 1}. ${esc(q.text)}</small>${button('×', `removeDraft(${i})`, 'ghost sm')}</div>`).join('') }
         function removeDraft(i) { draft.splice(i, 1); document.getElementById('draftcount').textContent = draft.length + '/20'; document.getElementById('draftlist').innerHTML = draft.map((q, j) => `<div class="adminitem"><small>${j + 1}. ${esc(q.text)}</small>${button('×', `removeDraft(${j})`, 'ghost sm')}</div>`).join('') }
         function saveTest() { const title = document.getElementById('testtitle').value.trim(), level = document.getElementById('testlevel').value; if (!title) return notify(T('invalid')); if (draft.length !== 20) return notify(T('need20')); db.tests.push({ id: 'custom-' + Date.now(), kind: 'custom', title, level, questions: draft.map(q => ({ ...q })) }); draft = []; persist(); teacher(); notify(T('saved')) }; function deleteTest(id) { if (!confirm(T('confirm'))) return; if (id === 'today-default') db.hideDefault = true; else db.tests = db.tests.filter(t => t.id !== id); persist(); teacher(); notify(T('deleted')) }
-        function exportCSV() { const rows = [['Date', 'Student', 'Test', 'Correct', 'Total', 'Wrong'], ...db.results.map(r => [r.date, r.name, r.testName, r.correct, r.total, r.wrong])]; const csv = '\uFEFF' + rows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n'); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'gulpari-results.csv'; a.click(); URL.revokeObjectURL(url) }
-        document.getElementById('lang').addEventListener('change', e => { lang = e.target.value; document.documentElement.lang = lang; refreshTop(); if (view === 'quiz') quiz(); else if (view === 'result') showResult(db.results[0]); else if (view === 'teacher') teacher(); else if (view === 'login') renderLogin(); else home() });
+        function exportCSV() { const rows = [['Date', 'Student', 'Test', 'Correct', 'Total', 'Wrong', moodHeaders[lang] || moodHeaders.uz], ...db.results.map(r => [r.date, r.name, r.testName, r.correct, r.total, r.wrong, moodLabel(r.mood)])]; const csv = '\uFEFF' + rows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n'); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'gulpari-results.csv'; a.click(); URL.revokeObjectURL(url) }
+        document.getElementById('lang').addEventListener('change', e => { lang = e.target.value; document.documentElement.lang = lang; refreshTop(); setTheme(darkMode); if (view === 'quiz') quiz(); else if (view === 'result') showResult(db.results[0]); else if (view === 'teacher') teacher(); else if (view === 'login') renderLogin(); else home() });
         // After student registration, launch the test the learner originally selected.
         const originalLogin = loginUser; loginUser = function (e) { originalLogin(e); if (session && session.role === 'student' && window.pendingTest) { const id = window.pendingTest; window.pendingTest = null; startTest(id) } };
 
@@ -925,7 +1387,7 @@
             if (t.error) throw t.error; if (r.error) throw r.error; if (c.error) throw c.error;
             db.tests = (t.data || []).map(x => ({ ...x, kind: 'custom' }));
             db.hideDefault = !!c.data.hide_default;
-            db.results = (r.data || []).map(x => ({ id: x.id, name: x.student_name, testId: x.test_id, testName: x.test_name, date: x.created_at, correct: x.correct, total: x.total, wrong: x.wrong, level: x.level, misses: x.misses || [] }));
+            db.results = (r.data || []).map(x => ({ id: x.id, name: x.student_name, testId: x.test_id, testName: x.test_name, date: x.created_at, correct: x.correct, total: x.total, wrong: x.wrong, level: x.level, mood: x.mood || null, misses: x.misses || [] }));
             cloudReady = true;
         }
         function cloudNeeded() { if (!cloud) { notify('Avval Supabase URL va public key ni sozlang (README_SETUP.txt)'); return false } return true }
@@ -961,9 +1423,14 @@
             clearTodayTimer();
             sessionStorage.removeItem(TODAY_TIMER_KEY);
             sessionStorage.removeItem(TODAY_STATE_KEY);
-            const result = { name: session.name, testId: activeTest.id, testName: titleFor(activeTest), date: new Date().toISOString(), correct, total: qs.length, wrong: qs.length - correct, level: activeTest.kind === 'placement' ? Math.max(1, Math.min(6, Math.ceil(correct / 4))) : String(activeTest.level || ''), timedOut, misses: qs.map((q, i) => answers[i] !== q.correct ? { text: q.text, chosen: answers[i] === null ? 'Javob berilmagan' : q.choices[answers[i]], right: q.choices[q.correct], topic: q.topic } : null).filter(Boolean) };
+            const result = { name: session.name, testId: activeTest.id, testName: titleFor(activeTest), date: new Date().toISOString(), correct, total: qs.length, wrong: qs.length - correct, level: activeTest.kind === 'placement' ? Math.max(1, Math.min(6, Math.ceil(correct / 4))) : String(activeTest.level || ''), mood: activeMood, timedOut, misses: qs.map((q, i) => answers[i] !== q.correct ? { text: q.text, chosen: answers[i] === null ? 'Javob berilmagan' : q.choices[answers[i]], right: q.choices[q.correct], topic: q.topic } : null).filter(Boolean) };
             timedOut = false;
-            const { error } = await cloud.from('results').insert({ student_id: session.uid, student_name: result.name, test_id: result.testId, test_name: result.testName, correct: result.correct, total: result.total, wrong: result.wrong, level: result.level, misses: result.misses });
+            const resultRow = { student_id: session.uid, student_name: result.name, test_id: result.testId, test_name: result.testName, correct: result.correct, total: result.total, wrong: result.wrong, level: result.level, mood: result.mood, misses: result.misses };
+            let { error } = await cloud.from('results').insert(resultRow);
+            if (error?.code === 'PGRST204' && /mood/i.test(error.message || '')) {
+                const { mood, ...resultRowWithoutMood } = resultRow;
+                ({ error } = await cloud.from('results').insert(resultRowWithoutMood));
+            }
             if (error) return cloudError(error);
             showResult(result);
         };
@@ -982,8 +1449,27 @@
         };
         // Teachers can refresh cross-device results without reloading the whole site.
         const baseTeacher = teacher;
+        function addTeacherMoodColumn() {
+            const table = app.querySelector('.scroll table');
+            const header = table?.querySelector('thead tr');
+            const body = table?.querySelector('tbody');
+            if (!header || !body) return;
+            const moodHeader = document.createElement('th');
+            moodHeader.dataset.moodColumn = 'true';
+            moodHeader.textContent = moodHeaders[lang] || moodHeaders.uz;
+            header.append(moodHeader);
+            if (db.results.length) {
+                [...body.rows].forEach((row, index) => {
+                    row.insertCell().textContent = moodLabel(db.results[index]?.mood);
+                });
+            } else {
+                const emptyCell = body.querySelector('td[colspan]');
+                if (emptyCell) emptyCell.colSpan = header.cells.length;
+            }
+        }
         teacher = function () {
             baseTeacher(); if (session?.role === 'teacher') {
+                addTeacherMoodColumn();
                 const el = app.querySelector('.sectionhead'); if (el) el.insertAdjacentHTML('beforeend', '<button class="btn alt sm" onclick="refreshTeacher()">↻ Natijalarni yangilash</button>');
                 const note = app.querySelector('.sectionhead .sub'); if (note) note.textContent = 'Natijalar Supabase onlayn bazasida saqlanadi.';
             }
