@@ -53,7 +53,12 @@
         }
 
         button {
-            cursor: pointer
+            cursor: pointer;
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease
+        }
+
+        button:not(:disabled):hover {
+            transform: translateY(-2px)
         }
 
         button:disabled {
@@ -223,7 +228,9 @@
         .hero-content {
             position: relative;
             z-index: 1;
-            padding: 70px 24px
+            width: 100%;
+            padding: 70px 24px;
+            text-align: center
         }
 
         .eyebrow {
@@ -242,7 +249,7 @@
             line-height: 1.09;
             letter-spacing: -2.5px;
             max-width: 720px;
-            margin: 22px 0
+            margin: 22px auto
         }
 
         .hero h1 em {
@@ -252,6 +259,7 @@
 
         .hero p {
             max-width: 590px;
+            margin: 0 auto;
             color: #586475;
             font-size: 17px;
             line-height: 1.8
@@ -259,6 +267,7 @@
 
         .hero-actions {
             display: flex;
+            justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
             margin-top: 26px
@@ -582,7 +591,28 @@
             display: grid;
             place-items: center;
             background: #fffaf3;
+            overflow: hidden;
+            isolation: isolate;
             transition: opacity .45s ease, visibility .45s ease
+        }
+
+        .loader-image {
+            position: absolute;
+            inset: -12px;
+            z-index: -2;
+            width: calc(100% + 24px);
+            height: calc(100% + 24px);
+            object-fit: cover;
+            filter: blur(7px) brightness(.62);
+            transform: scale(1.02)
+        }
+
+        .page-loader::after {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, #17263b80, #17263b45);
+            content: ''
         }
 
         :root[data-theme="dark"] .page-loader {
@@ -595,13 +625,16 @@
         }
 
         .loader-content {
+            position: relative;
+            z-index: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 14px;
-            color: var(--ink);
+            color: #fff;
             font-weight: 800;
-            letter-spacing: .3px
+            letter-spacing: .3px;
+            text-shadow: 0 2px 12px #0008
         }
 
         .loader-mark {
@@ -610,7 +643,7 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            color: var(--red)
+            color: #fff
         }
 
         .loader-mark span {
@@ -670,6 +703,18 @@
             background: var(--red);
             border-color: var(--red);
             animation: timer-pulse .8s ease-in-out infinite alternate
+        }
+
+        .submission-status {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+            text-align: right
+        }
+
+        .submission-status:empty {
+            display: none
         }
 
         @keyframes timer-pulse {
@@ -835,6 +880,87 @@
             color: #aebdc8
         }
 
+        .china-facts {
+            margin: 40px 0 0;
+            padding: 18px 0;
+            overflow: hidden;
+            border-top: 1px solid #ecdcbf;
+            border-bottom: 1px solid #ecdcbf;
+            background: linear-gradient(90deg, #fffaf3, #fff, #fffaf3);
+        }
+
+        :root[data-theme="dark"] .china-facts {
+            border-color: #495466;
+            background: linear-gradient(90deg, #1c2734, #202c3a, #1c2734);
+        }
+
+        .china-facts-track {
+            display: flex;
+            width: max-content;
+            animation: china-facts-marquee 32s linear infinite;
+        }
+
+        .china-facts:hover .china-facts-track {
+            animation-play-state: paused;
+        }
+
+        .china-fact {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 360px;
+            margin: 0 12px;
+            padding: 12px 18px;
+            border: 1px solid #efdfc5;
+            border-radius: 16px;
+            background: rgba(255,255,255,.82);
+            box-shadow: 0 8px 24px #17263b0b;
+            direction: ltr;
+        }
+
+        :root[data-theme="dark"] .china-fact {
+            border-color: #495466;
+            background: rgba(32,44,58,.92);
+        }
+
+        .china-fact-mark {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            border-radius: 50%;
+            background: #d94845;
+            color: #fff;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .china-fact-copy {
+            text-align: left;
+        }
+
+        .china-fact-copy strong {
+            display: block;
+            color: var(--ink);
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 16px;
+            line-height: 1.35;
+        }
+
+        .china-fact-copy span {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @keyframes china-facts-marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
         .muted {
             color: var(--muted)
         }
@@ -952,6 +1078,11 @@
                 animation-iteration-count: 1 !important;
                 scroll-behavior: auto !important;
                 transition-duration: .01ms !important
+            }
+
+            .china-facts-track {
+                animation: none !important;
+                padding-left: 12px
             }
         }
 
@@ -1142,6 +1273,7 @@
 
 <body>
     <div id="page-loader" class="page-loader" role="status" aria-label="Yuklanmoqda">
+        <img class="loader-image" src="images/student.png" alt="" fetchpriority="high">
         <div class="loader-content">
             <div class="loader-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div>Gulpari Chinese Academy</div>
@@ -1150,16 +1282,34 @@
     <header class="top">
         <div class="shell topin">
             <button type="button" class="logo logo-home" onclick="home()" aria-label="Asosiy sahifa">Gulpari <span>Chinese</span><small>ACADEMY · 中文学习</small></button>
-            <div class="topright"><button type="button" class="btn alt sm" id="home-link" onclick="home()">Bosh sahifa</button><span class="pill" id="who"></span><select id="lang" class="lang"
+            <div class="topright"><button type="button" class="btn alt sm" id="home-link" onclick="home()">Bosh sahifa</button><span class="pill hidden" id="who"></span><select id="lang" class="lang"
                     aria-label="Language">
                     <option value="uz">🇺🇿 UZ</option>
                     <option value="en">🇬🇧 EN</option>
                     <option value="zh">🇨🇳 中文</option>
+                    <option value="ru">🇷🇺 RU</option>
                 </select><button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-checked="false" aria-label="Tungi rejimni yoqish" title="Tungi rejimni yoqish"><span></span></button><button class="btn alt sm hidden" id="logout" onclick="logout()"
                     data-i="logout">Chiqish</button></div>
         </div>
     </header>
     <main id="app"></main>
+    <section class="china-facts" aria-label="Xitoy haqida qiziqarli faktlar">
+        <div class="china-facts-track">
+            <article class="china-fact"><span class="china-fact-mark">汉</span><div class="china-fact-copy"><strong>汉字有数千个常用字</strong><span>Yozuvda minglab iyeroglif qo‘llaniladi</span></div></article>
+            <article class="china-fact"><span class="china-fact-mark">四</span><div class="china-fact-copy"><strong>汉语的拼音有四个声调</strong><span>Xitoy tilida 4 asosiy ohang mavjud</span></div></article>
+            <article class="china-fact"><span class="china-fact-mark">茶</span><div class="china-fact-copy"><strong>茶起源于中国</strong><span>Choy Xitoyda vujudga kelgan</span></div></article>
+            <article class="china-fact"><span class="china-fact-mark">城</span><div class="china-fact-copy"><strong>长城已有两千多年历史</strong><span>Buyuk devor ikki ming yildan ortiq tarixga ega</span></div></article>
+            <article class="china-fact"><span class="china-fact-mark">年</span><div class="china-fact-copy"><strong>春节是中国最重要的节日</strong><span>Bahor bayrami eng nufuzli bayram hisoblanadi</span></div></article>
+            <article class="china-fact"><span class="china-fact-mark">画</span><div class="china-fact-copy"><strong>书法是一种古老的艺术</strong><span>Xattotlik Xitoyning qadimiy san’atidir</span></div></article>
+
+            <article class="china-fact" aria-hidden="true"><span class="china-fact-mark">汉</span><div class="china-fact-copy"><strong>汉字有数千个常用字</strong><span>Yozuvda minglab iyeroglif qo‘llaniladi</span></div></article>
+            <article class="china-fact" aria-hidden="true"><span class="china-fact-mark">四</span><div class="china-fact-copy"><strong>汉语的拼音有四个声调</strong><span>Xitoy tilida 4 asosiy ohang mavjud</span></div></article>
+            <article class="china-fact" aria-hidden="true"><span class="china-fact-mark">茶</span><div class="china-fact-copy"><strong>茶起源于中国</strong><span>Choy Xitoyda vujudga kelgan</span></div></article>
+            <article class="china-fact" aria-hidden="true"><span class="china-fact-mark">城</span><div class="china-fact-copy"><strong>长城已有两千多年历史</strong><span>Buyuk devor ikki ming yildan ortiq tarixga ega</span></div></article>
+            <article class="china-fact" aria-hidden="true"><span class="china-fact-mark">年</span><div class="china-fact-copy"><strong>春节是中国最重要的节日</strong><span>Bahor bayrami eng nufuzli bayram hisoblanadi</span></div></article>
+            <article class="china-fact" aria-hidden="true"><span class="china-fact-mark">画</span><div class="china-fact-copy"><strong>书法是一种古老的艺术</strong><span>Xattotlik Xitoyning qadimiy san’atidir</span></div></article>
+        </div>
+    </section>
     <footer class="footer"><b>Gulpari Chinese Academy</b>
         <p data-i="foot">Xitoy tilini ishonch bilan o‘rganing</p><small>© 2026 · Made for learning Chinese</small>
     </footer>
@@ -1176,6 +1326,12 @@
     <script>
         'use strict';
         const I = { uz: { logout: 'Chiqish', foot: 'Xitoy tilini ishonch bilan o‘rganing', eyebrow: 'GULPARI O‘QITUVCHINING XITOY TILI PLATFORMASI', hero: 'Xitoy tilini <em>yangi bosqichda</em> o‘rganing', desc: 'HSK darajangizni aniqlang, har kuni mashq qiling va natijalaringiz asosida nimalarni takrorlash kerakligini bilib oling.', start: 'Boshlash', today: 'Bugungi test', todaydesc: 'Gulpari o‘qituvchi tayyorlagan grammatika, ranglar va so‘z boyligi bo‘yicha 20 ta savol.', doToday: 'Bugungi testni yechish', levels: 'Darajalar bo‘yicha testlar', levelsdesc: 'Har bir darajada 20 tadan savol. O‘zingizga mos HSK bosqichini tanlang.', questions: '20 ta savol', take: 'Testni boshlash', login: 'Platformaga kirish', student: 'O‘quvchi', teacher: 'O‘qituvchi', name: 'Ismingiz', password: 'O‘qituvchi paroli', enter: 'Kirish', nameRequired: 'Ismingizni kiriting', badPass: 'Parol noto‘g‘ri', q: 'Savol', of: '/', back: 'Oldingi', next: 'Keyingi', finish: 'Testni yakunlash', answer: 'Javobni tanlang', results: 'Test natijasi', correct: 'To‘g‘ri', wrong: 'Xato', score: 'Natija', recommend: 'Siz uchun tavsiyalar', review: 'Xatolar tahlili', again: 'Yana test yechish', dashboard: 'O‘qituvchi paneli', newTest: 'Yangi test yaratish', testName: 'Test nomi', level: 'Daraja', questionText: 'Savol matni (xitoycha)', topic: 'Mavzu', options: 'Javob variantlari', correctOption: 'To‘g‘ri javob', addQuestion: 'Savolni qo‘shish', saveTest: 'Testni saqlash', myTests: 'Bugungi testlar boshqaruvi', delete: 'O‘chirish', studentResults: 'O‘quvchilar natijalari', date: 'Sana', user: 'O‘quvchi', test: 'Test', noData: 'Hozircha ma’lumot yo‘q', need20: 'Testni saqlash uchun 20 ta savol kiriting', saved: 'Test saqlandi', deleted: 'Test o‘chirildi', confirm: 'Testni o‘chirishni tasdiqlaysizmi?', draft: 'Kiritilgan savollar', hint: 'Avval 20 ta savol qo‘shing, keyin testni saqlang.', choose: 'Darajani tanlang', placement: 'Darajani aniqlash testi', placementdesc: '20 ta aralash savol orqali taxminiy HSK darajangizni biling.', levelResult: 'Taxminiy daraja', logoutWarn: 'Test davomida chiqilsa javoblar yo‘qoladi.', defaultNote: 'O‘quvchi natijalari faqat ushbu brauzerda saqlanadi.', invalid: 'Barcha maydonlarni to‘ldiring', all: 'Barcha testlar', feedback: 'Tavsiya', missed: 'Xato qilingan savollar', noMiss: 'Ajoyib! Xato javob yo‘q.', difficulty: 'Savol qiyinligi', reset: 'Tozalash' }, en: { logout: 'Log out', foot: 'Learn Chinese with confidence', eyebrow: 'GULPARI TEACHER’S CHINESE LEARNING PLATFORM', hero: 'Learn Chinese at <em>the next level</em>', desc: 'Discover your HSK level, practice daily, and get personalized feedback.', start: 'Get started', today: 'Today’s test', todaydesc: '20 questions on grammar, colors and vocabulary prepared by teacher Gulpari.', doToday: 'Take today’s test', levels: 'Tests by HSK level', levelsdesc: '20 questions per level. Choose your HSK stage.', questions: '20 questions', take: 'Start test', login: 'Sign in', student: 'Student', teacher: 'Teacher', name: 'Your name', password: 'Teacher password', enter: 'Continue', nameRequired: 'Enter your name', badPass: 'Incorrect password', q: 'Question', of: '/', back: 'Previous', next: 'Next', finish: 'Finish test', answer: 'Select an answer', results: 'Test results', correct: 'Correct', wrong: 'Incorrect', score: 'Score', recommend: 'Recommendations', review: 'Mistake review', again: 'Take another test', dashboard: 'Teacher dashboard', newTest: 'Create new test', testName: 'Test title', level: 'Level', questionText: 'Question (Chinese)', topic: 'Topic', options: 'Answer options', correctOption: 'Correct answer', addQuestion: 'Add question', saveTest: 'Save test', myTests: 'Manage today’s tests', delete: 'Delete', studentResults: 'Student results', date: 'Date', user: 'Student', test: 'Test', noData: 'No data yet', need20: 'Add 20 questions before saving', saved: 'Test saved', deleted: 'Test deleted', confirm: 'Delete this test?', draft: 'Questions added', hint: 'Add 20 questions before saving.', choose: 'Choose a level', placement: 'Level placement test', placementdesc: 'Estimate your HSK level with 20 mixed questions.', levelResult: 'Estimated level', logoutWarn: 'Leaving during a test will discard answers.', defaultNote: 'Results are stored only in this browser.', invalid: 'Fill in all fields', all: 'All tests', feedback: 'Advice', missed: 'Incorrect questions', noMiss: 'Excellent! No mistakes.', difficulty: 'Difficulty', reset: 'Clear' }, zh: { logout: '退出', foot: '自信地学习中文', eyebrow: 'GULPARI 老师的中文学习平台', hero: '开启<em>中文学习</em>新阶段', desc: '了解您的 HSK 水平，每天练习，并获得个性化学习建议。', start: '开始学习', today: '今日测试', todaydesc: 'Gulpari 老师准备的20道语法、颜色和词汇题。', doToday: '开始今日测试', levels: 'HSK 分级测试', levelsdesc: '每级20道题。选择适合您的HSK级别。', questions: '20道题', take: '开始测试', login: '登录平台', student: '学生', teacher: '教师', name: '姓名', password: '教师密码', enter: '进入', nameRequired: '请输入姓名', badPass: '密码错误', q: '第', of: '/', back: '上一题', next: '下一题', finish: '提交测试', answer: '请选择答案', results: '测试结果', correct: '正确', wrong: '错误', score: '得分', recommend: '学习建议', review: '错题回顾', again: '再做一次', dashboard: '教师后台', newTest: '创建新测试', testName: '测试名称', level: '级别', questionText: '题目（中文）', topic: '主题', options: '选项', correctOption: '正确答案', addQuestion: '添加题目', saveTest: '保存测试', myTests: '管理今日测试', delete: '删除', studentResults: '学生成绩', date: '日期', user: '学生', test: '测试', noData: '暂无数据', need20: '保存前请添加20道题', saved: '已保存', deleted: '已删除', confirm: '确定删除测试吗？', draft: '已添加题目', hint: '请先添加20道题。', choose: '选择级别', placement: '水平测试', placementdesc: '通过20道混合题评估HSK水平。', levelResult: '预估级别', logoutWarn: '退出将丢失当前答案。', defaultNote: '成绩仅保存在当前浏览器中。', invalid: '请填写全部字段', all: '全部测试', feedback: '建议', missed: '错题', noMiss: '太棒了！没有错题。', difficulty: '难度', reset: '清空' } };
+        I.ru = {
+            logout: 'Выйти', foot: 'Изучайте китайский уверенно', eyebrow: 'ПЛАТФОРМА ИЗУЧЕНИЯ КИТАЙСКОГО ЯЗЫКА GULPARI', hero: 'Изучайте китайский на <em>новом уровне</em>', desc: 'Определите свой уровень HSK, занимайтесь каждый день и получайте рекомендации для дальнейшего обучения.', start: 'Начать', today: 'Тест дня', todaydesc: '20 вопросов по грамматике, цветам и словарному запасу от преподавателя Gulpari.', doToday: 'Пройти тест дня', levels: 'Тесты по уровням', levelsdesc: '20 вопросов на каждом уровне. Выберите подходящий уровень HSK.', questions: '20 вопросов', take: 'Начать тест', login: 'Войти на платформу', student: 'Ученик', teacher: 'Преподаватель', name: 'Ваше имя', password: 'Пароль преподавателя', enter: 'Войти', nameRequired: 'Введите имя', badPass: 'Неверный пароль', q: 'Вопрос', of: '/', back: 'Назад', next: 'Далее', finish: 'Завершить тест', answer: 'Выберите ответ', results: 'Результаты теста', correct: 'Верно', wrong: 'Ошибки', score: 'Результат', recommend: 'Рекомендации', review: 'Разбор ошибок', again: 'Пройти ещё тест', dashboard: 'Панель преподавателя', newTest: 'Создать тест', testName: 'Название теста', level: 'Уровень', questionText: 'Текст вопроса (на китайском)', topic: 'Тема', options: 'Варианты ответа', correctOption: 'Правильный ответ', addQuestion: 'Добавить вопрос', saveTest: 'Сохранить тест', myTests: 'Управление тестами', delete: 'Удалить', studentResults: 'Результаты учеников', date: 'Дата', user: 'Ученик', test: 'Тест', noData: 'Пока нет данных', need20: 'Добавьте 20 вопросов, чтобы сохранить тест', saved: 'Тест сохранён', deleted: 'Тест удалён', confirm: 'Удалить этот тест?', draft: 'Добавленные вопросы', hint: 'Сначала добавьте 20 вопросов, затем сохраните тест.', choose: 'Выберите уровень', placement: 'Определение уровня', placementdesc: 'Узнайте примерный уровень HSK по смешанным вопросам.', levelResult: 'Предполагаемый уровень', logoutWarn: 'При выходе во время теста ответы будут потеряны.', defaultNote: 'Результаты учеников сохраняются в базе данных.', invalid: 'Заполните все поля', all: 'Все тесты', feedback: 'Совет', missed: 'Неправильные ответы', noMiss: 'Отлично! Ошибок нет.', difficulty: 'Сложность вопроса', reset: 'Очистить', placementTitle: 'Узнайте свой уровень'
+        };
+        I.uz.placementTitle = 'Darajangizni aniqlang';
+        I.en.placementTitle = 'Find your level';
+        I.zh.placementTitle = '测测你的中文水平';
         const T = (key) => I[lang][key] || I.uz[key] || key; const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const make = (text, choices, correct, topic, level = 1) => ({ text, choices, correct, topic, level });
         const todayQuestions = [
@@ -1210,9 +1366,10 @@
         const moodCopy = {
             uz: { title: 'Kayfiyatingiz qanday?', description: 'Testni boshlashdan oldin kayfiyatingizni tanlang.', cancel: 'Bekor qilish', options: [['excellent', 'A’lo', '😄'], ['good', 'Yaxshi', '🙂'], ['bad', 'Yomon', '😟']] },
             en: { title: 'How are you feeling?', description: 'Choose how you feel before starting the test.', cancel: 'Cancel', options: [['excellent', 'Great', '😄'], ['good', 'Good', '🙂'], ['bad', 'Not good', '😟']] },
-            zh: { title: '你现在感觉怎么样？', description: '开始测试前，请选择你的心情。', cancel: '取消', options: [['excellent', '很好', '😄'], ['good', '还不错', '🙂'], ['bad', '不太好', '😟']] }
+            zh: { title: '你现在感觉怎么样？', description: '开始测试前，请选择你的心情。', cancel: '取消', options: [['excellent', '很好', '😄'], ['good', '还不错', '🙂'], ['bad', '不太好', '😟']] },
+            ru: { title: 'Как вы себя чувствуете?', description: 'Выберите настроение перед началом теста.', cancel: 'Отмена', options: [['excellent', 'Отлично', '😄'], ['good', 'Хорошо', '🙂'], ['bad', 'Плохо', '😟']] }
         };
-        const moodHeaders = { uz: 'Kayfiyat', en: 'Mood', zh: '心情' };
+        const moodHeaders = { uz: 'Kayfiyat', en: 'Mood', zh: '心情', ru: 'Настроение' };
         function moodLabel(value) {
             return moodCopy[lang]?.options.find(([key]) => key === value)?.[1] || '—';
         }
@@ -1366,6 +1523,11 @@
         function saveTest() { const title = document.getElementById('testtitle').value.trim(), level = document.getElementById('testlevel').value; if (!title) return notify(T('invalid')); if (draft.length !== 20) return notify(T('need20')); db.tests.push({ id: 'custom-' + Date.now(), kind: 'custom', title, level, questions: draft.map(q => ({ ...q })) }); draft = []; persist(); teacher(); notify(T('saved')) }; function deleteTest(id) { if (!confirm(T('confirm'))) return; if (id === 'today-default') db.hideDefault = true; else db.tests = db.tests.filter(t => t.id !== id); persist(); teacher(); notify(T('deleted')) }
         function exportCSV() { const rows = [['Date', 'Student', 'Test', 'Correct', 'Total', 'Wrong', moodHeaders[lang] || moodHeaders.uz], ...db.results.map(r => [r.date, r.name, r.testName, r.correct, r.total, r.wrong, moodLabel(r.mood)])]; const csv = '\uFEFF' + rows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n'); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'gulpari-results.csv'; a.click(); URL.revokeObjectURL(url) }
         document.getElementById('lang').addEventListener('change', e => { lang = e.target.value; document.documentElement.lang = lang; refreshTop(); setTheme(darkMode); if (view === 'quiz') quiz(); else if (view === 'result') showResult(db.results[0]); else if (view === 'teacher') teacher(); else if (view === 'login') renderLogin(); else home() });
+        const baseRefreshTop = refreshTop;
+        refreshTop = function () {
+            baseRefreshTop();
+            if (lang === 'ru') document.getElementById('home-link').textContent = 'Главная';
+        };
         // After student registration, launch the test the learner originally selected.
         const originalLogin = loginUser; loginUser = function (e) { originalLogin(e); if (session && session.role === 'student' && window.pendingTest) { const id = window.pendingTest; window.pendingTest = null; startTest(id) } };
 
@@ -1417,22 +1579,44 @@
             if (view === 'quiz' && !confirm(T('logoutWarn'))) return;
             if (cloud) await cloud.auth.signOut(); session = null; activeTest = null; db.results = []; home();
         };
+        let testSubmissionPending = false;
         finish = async function () {
-            if (!cloudNeeded() || !session?.uid) return;
-            const qs = activeTest.questions, correct = qs.reduce((s, q, i) => s + (answers[i] === q.correct), 0);
-            clearTodayTimer();
-            sessionStorage.removeItem(TODAY_TIMER_KEY);
-            sessionStorage.removeItem(TODAY_STATE_KEY);
-            const result = { name: session.name, testId: activeTest.id, testName: titleFor(activeTest), date: new Date().toISOString(), correct, total: qs.length, wrong: qs.length - correct, level: activeTest.kind === 'placement' ? Math.max(1, Math.min(6, Math.ceil(correct / 4))) : String(activeTest.level || ''), mood: activeMood, timedOut, misses: qs.map((q, i) => answers[i] !== q.correct ? { text: q.text, chosen: answers[i] === null ? 'Javob berilmagan' : q.choices[answers[i]], right: q.choices[q.correct], topic: q.topic } : null).filter(Boolean) };
-            timedOut = false;
-            const resultRow = { student_id: session.uid, student_name: result.name, test_id: result.testId, test_name: result.testName, correct: result.correct, total: result.total, wrong: result.wrong, level: result.level, mood: result.mood, misses: result.misses };
-            let { error } = await cloud.from('results').insert(resultRow);
-            if (error?.code === 'PGRST204' && /mood/i.test(error.message || '')) {
-                const { mood, ...resultRowWithoutMood } = resultRow;
-                ({ error } = await cloud.from('results').insert(resultRowWithoutMood));
+            if (testSubmissionPending || !cloudNeeded() || !session?.uid) return;
+            testSubmissionPending = true;
+            const finishControls = app.querySelector('.options + .between');
+            const submitButton = finishControls?.querySelector('button:last-child');
+            let status = app.querySelector('.submission-status');
+            if (!status && finishControls) {
+                status = document.createElement('p');
+                status.className = 'submission-status';
+                status.setAttribute('role', 'status');
+                status.setAttribute('aria-live', 'polite');
+                finishControls.insertAdjacentElement('afterend', status);
             }
-            if (error) return cloudError(error);
-            showResult(result);
+            if (status) status.textContent = lang === 'en' ? 'Submitting...' : lang === 'zh' ? '正在提交...' : 'Yuborilmoqda...';
+            if (submitButton) submitButton.disabled = true;
+            try {
+                const qs = activeTest.questions, correct = qs.reduce((s, q, i) => s + (answers[i] === q.correct), 0);
+                clearTodayTimer();
+                sessionStorage.removeItem(TODAY_TIMER_KEY);
+                sessionStorage.removeItem(TODAY_STATE_KEY);
+                const result = { name: session.name, testId: activeTest.id, testName: titleFor(activeTest), date: new Date().toISOString(), correct, total: qs.length, wrong: qs.length - correct, level: activeTest.kind === 'placement' ? Math.max(1, Math.min(6, Math.ceil(correct / 4))) : String(activeTest.level || ''), mood: activeMood, timedOut, misses: qs.map((q, i) => answers[i] !== q.correct ? { text: q.text, chosen: answers[i] === null ? 'Javob berilmagan' : q.choices[answers[i]], right: q.choices[q.correct], topic: q.topic } : null).filter(Boolean) };
+                timedOut = false;
+                const resultRow = { student_id: session.uid, student_name: result.name, test_id: result.testId, test_name: result.testName, correct: result.correct, total: result.total, wrong: result.wrong, level: result.level, mood: result.mood, misses: result.misses };
+                let response = await cloud.from('results').insert(resultRow);
+                if (response.error?.code === 'PGRST204' && /mood/i.test(response.error.message || '')) {
+                    const { mood, ...resultRowWithoutMood } = resultRow;
+                    response = await cloud.from('results').insert(resultRowWithoutMood);
+                }
+                if (response.error) throw response.error;
+                testSubmissionPending = false;
+                showResult(result);
+            } catch (e) {
+                testSubmissionPending = false;
+                if (status) status.textContent = lang === 'en' ? 'Could not submit. Please try again.' : lang === 'zh' ? '提交失败，请重试。' : 'Yuborishda xatolik. Qayta urinib ko‘ring.';
+                if (submitButton) submitButton.disabled = false;
+                cloudError(e);
+            }
         };
         saveTest = async function () {
             if (!cloudNeeded() || session?.role !== 'teacher') return;
@@ -1454,12 +1638,17 @@
             const header = table?.querySelector('thead tr');
             const body = table?.querySelector('tbody');
             if (!header || !body) return;
+            const levelHeader = document.createElement('th');
+            levelHeader.textContent = T('level');
+            header.append(levelHeader);
             const moodHeader = document.createElement('th');
             moodHeader.dataset.moodColumn = 'true';
             moodHeader.textContent = moodHeaders[lang] || moodHeaders.uz;
             header.append(moodHeader);
             if (db.results.length) {
                 [...body.rows].forEach((row, index) => {
+                    const level = db.results[index]?.level;
+                    row.insertCell().textContent = level ? `HSK ${level}` : '—';
                     row.insertCell().textContent = moodLabel(db.results[index]?.mood);
                 });
             } else {
@@ -1476,20 +1665,46 @@
         };
         async function refreshTeacher() { try { await fetchCloud(); teacher(); notify('Ma’lumotlar yangilandi') } catch (e) { cloudError(e) } }
         const oldHome = home;
-        home = function () { oldHome(); if (!cloud) { const hero = app.querySelector('.hero-actions'); if (hero) hero.insertAdjacentHTML('afterend', '<p style="margin-top:16px;color:#b12b29">Onlayn baza ulanmagan. README_SETUP.txt ko‘rsatmalarini bajaring.</p>') } };
+        home = function () {
+            oldHome();
+            const featuredTest = (cloudReady ? db.tests[0] : db.tests[db.tests.length - 1]) || (!db.hideDefault ? { id: 'today-default' } : null);
+            const todayButton = app.querySelector('.hero-actions .btn');
+            if (todayButton) {
+                todayButton.textContent = T('today');
+                if (featuredTest) todayButton.setAttribute('onclick', `startTest(${JSON.stringify(featuredTest.id)})`);
+                else todayButton.disabled = true;
+            }
+            const levelGrid = app.querySelector('.section .grid');
+            if (levelGrid) levelGrid.insertAdjacentHTML('afterbegin', `<article class="card placement-card"><span class="levelnum">HSK</span><h3>${T('placementTitle')}</h3><p>${T('placementdesc')}</p><div class="cardfoot"><span class="tag">HSK 1 — 6</span>${button(T('take'), "startTest('placement')", 'sm')}</div></article>`);
+            if (!cloud) { const hero = app.querySelector('.hero-actions'); if (hero) hero.insertAdjacentHTML('afterend', '<p style="margin-top:16px;color:#b12b29">Onlayn baza ulanmagan. README_SETUP.txt ko‘rsatmalarini bajaring.</p>') }
+        };
         const pageLoader = document.getElementById('page-loader');
         let pageLoaderHidden = false;
+        let pageResourcesLoaded = document.readyState === 'complete';
+        let appInitialized = false;
         function hidePageLoader() {
             if (pageLoaderHidden || !pageLoader) return;
             pageLoaderHidden = true;
             pageLoader.classList.add('is-leaving');
             setTimeout(() => pageLoader.remove(), 500);
         }
-        window.addEventListener('load', () => setTimeout(hidePageLoader, 700));
-        setTimeout(hidePageLoader, 4000);
+        function maybeHidePageLoader() {
+            if (pageResourcesLoaded && appInitialized) setTimeout(hidePageLoader, 450);
+        }
+        if (!pageResourcesLoaded) {
+            window.addEventListener('load', () => {
+                pageResourcesLoaded = true;
+                maybeHidePageLoader();
+            }, { once: true });
+        }
         (async function initialize() {
-            if (cloud) { try { const { data: { user } } = await cloud.auth.getUser(); if (user) { const t = await cloud.from('teachers').select('user_id').eq('user_id', user.id).maybeSingle(); if (t.data) session = { role: 'teacher', name: 'Gulpari', uid: user.id }; await fetchCloud(); } } catch (e) { console.error(e) } }
-            if (session?.role === 'teacher') teacher(); else home();
+            try {
+                if (cloud) { try { const { data: { user } } = await cloud.auth.getUser(); if (user) { const t = await cloud.from('teachers').select('user_id').eq('user_id', user.id).maybeSingle(); if (t.data) session = { role: 'teacher', name: 'Gulpari', uid: user.id }; await fetchCloud(); } } catch (e) { console.error(e) } }
+                if (session?.role === 'teacher') teacher(); else home();
+            } finally {
+                appInitialized = true;
+                maybeHidePageLoader();
+            }
         })();
 
     </script>
